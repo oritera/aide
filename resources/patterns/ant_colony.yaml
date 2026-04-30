@@ -1,0 +1,101 @@
+name: ant_colony
+description: |
+  Swarm path optimization. Each run is one ant building a complete
+  path from start to goal. Durable pheromones live in repo craft docs;
+  live coordination facts stay in shared runtime memory.
+template: craft
+max_steps: 15
+metadata:
+  memory_sync_policy:
+    mode: auto_sync_on_major_progress
+nodes:
+- id: sense
+  type: intention
+  name: Sense Pheromones
+  prompt: |
+    You are one ant in a colony. The colony's shared memory is
+    split in two layers:
+    - `craft` docs for reusable trails from prior runs
+    - shared runtime memory for live facts from the current swarm
+
+    Start by recalling prior trails:
+    - `craft_recall("<task-relevant keywords>")`
+    - `memory_search("<objective-relevant keywords>")`
+
+    Plan your approach:
+    - Strong trails (high weight) -> follow these 80%
+    - Weak/absent trails -> explore randomly 20%
+
+    First check shared memory for whether the objective has already been
+    achieved by another ant. If so, skip straight to done.
+
+    Record your plan with memory_write.
+  edge:
+  - to: done
+    condition: objective already achieved in memory
+  - to: step
+    condition: pheromones sensed and plan ready
+
+- id: step
+  type: action
+  name: Step Forward
+  prompt: |
+    You are exploring toward the goal. Use craft docs for prior experience
+    and shared runtime memory for live facts from this swarm.
+
+    ## Make real progress toward the objective
+    Each step should advance meaningfully:
+    - Identify the most promising approach
+    - Execute it concretely
+    - Evaluate the result and adapt
+    Don't spend steps documenting what you can't do. Spend them
+    trying things until something works.
+
+    Use tools aggressively -- make as many calls as needed per step.
+    Try multiple approaches, analyze responses, adapt and retry.
+    When something almost works, iterate on it in the SAME step.
+
+    ## Pheromone-guided decisions
+    80%: follow strongest trail. 20%: try unexplored direction.
+
+    ## Record SHORT signals (not essays)
+    Major confirmed progress is auto-synced into shared memory by the runtime.
+    Use memory_write when you want to name a live shared fact explicitly or choose its key/weight.
+    memory_write("key", "fact [weight]") -- one fact per write.
+  edge:
+  - to: step
+    condition: objective not reached and promising directions remain
+  - to: deposit
+    condition: objective reached, dead end, or no more directions
+
+- id: deposit
+  type: action
+  name: Deposit Pheromones
+  prompt: |
+    Your journey is complete. Strengthen the trails you walked.
+
+    1. Read shared memory + any recalled craft trails you actually used
+    2. Score your path: 0.0 (dead end) -> 0.5 (progress) -> 1.0 (objective reached)
+    3. Persist durable lessons into repo craft docs:
+
+    - Reusable trail/rule:
+      `craft_save("trails/patterns.md", "## <Trail title>\n<what path worked or failed and why>", merge=True)`
+    - Reusable pitfall:
+      `craft_save("trails/pitfalls.md", "## <Pitfall title>\n<what to avoid next ant>", merge=True)`
+    - Case-specific reflection:
+      `craft_save("cases/<case-id>/reflection.md", "## Overview\n<quality score + best path>\n\n## Details\n<signals, dead ends, and advice>")`
+
+    Durable experience goes to craft docs. Shared runtime memory is only for live coordination.
+  edge:
+  - to: deposit
+    condition: deposition incomplete
+  - to: done
+    condition: pheromones deposited
+
+- id: done
+  type: result
+  name: Ant Complete
+  prompt: |
+    The ant has completed its journey with a scored path, deposited
+    pheromones, and a clear summary of trails taken and advice for
+    the next ant.

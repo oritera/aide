@@ -1,0 +1,3 @@
+[submodule "pentest/nuclei-templates"]
+	path = pentest/nuclei-templates
+	url = https://github.com/projectdiscovery/nuclei-templates.git

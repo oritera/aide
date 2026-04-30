@@ -1,0 +1,5 @@
+infras:
+- type: python
+  name: nuclei_templates
+  path: nuclei_templates.py
+  description: "Nuclei vulnerability template search and read"

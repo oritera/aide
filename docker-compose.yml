@@ -1,0 +1,26 @@
+services:
+  aide-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      args:
+        AIDE_INSTALL_SPEC: ${AIDE_INSTALL_SPEC:-git+https://github.com/chainreactors/aide.git}
+    volumes:
+      - ${WORKSPACE:-./workspace}:/workspace
+      - ${DATA_ROOT:-./data/intent}:/data/intent
+      - ${NUCLEI_TEMPLATES:-./pentest/nuclei-templates}:/pentest/nuclei-templates:ro
+    environment:
+      AIDE_PROVIDER: ${AIDE_PROVIDER:-openai}
+      AIDE_MODEL: ${AIDE_MODEL:-gpt-5.4}
+      AIDE_CODEX_MODEL: ${AIDE_CODEX_MODEL:-}
+      AIDE_API_KEY: ${AIDE_API_KEY:-}
+      AIDE_BASE_URL: ${AIDE_BASE_URL:-}
+      AIDE_CLAUDE_MODEL: ${AIDE_CLAUDE_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-}
+      AIDE_MAX_RETRIES: ${AIDE_MAX_RETRIES:-10}
+      AIDE_CALLBACK_HOST: ${AIDE_CALLBACK_HOST:-}
+      AIDE_CALLBACK_PORT: ${AIDE_CALLBACK_PORT:-9999}
+      AIDE_CALLBACK_URL: ${AIDE_CALLBACK_URL:-}
+    network_mode: host
+    restart: unless-stopped

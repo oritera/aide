@@ -1,0 +1,55 @@
+# Kali + aide pentest worker image.
+#
+# This image is an overlay runner: aide itself is installed from
+# AIDE_INSTALL_SPEC, while this repository provides the CTF/pentest resources.
+FROM kalilinux/kali-rolling
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get -o Acquire::Retries=3 update && \
+    apt-get -y dist-upgrade && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates curl wget git jq unzip xz-utils \
+        python3 python3-venv python3-pip build-essential \
+        nodejs npm golang-go openjdk-17-jre-headless php-cli \
+        ripgrep netcat-openbsd socat \
+        nmap masscan whatweb sqlmap gobuster ffuf nikto nuclei hydra \
+        john hashcat seclists wordlists \
+        impacket-scripts responder chisel \
+        strace ltrace tcpdump xxd chromium \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/aide-venv
+ENV PATH="/opt/aide-venv/bin:$PATH"
+ENV VIRTUAL_ENV="/opt/aide-venv"
+
+ARG AIDE_INSTALL_SPEC="git+https://github.com/chainreactors/aide.git"
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    pip install --no-cache-dir "${AIDE_INSTALL_SPEC}" && \
+    pip install --no-cache-dir \
+        beautifulsoup4 lxml paramiko impacket pwntools certipy-ad \
+        bloodhound pyjwt python-jose flask-unsign \
+        python-nmap scapy netifaces dnspython \
+        ldap3 pymongo redis pymysql pycryptodome
+
+RUN npm install -g @openai/codex @anthropic-ai/claude-code || true
+
+COPY resources/ /opt/aide-for-pentest/resources/
+COPY config.example.yaml /opt/aide-for-pentest/config.example.yaml
+COPY scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh && \
+    mkdir -p /workspace /data/intent /root/.aide-corpora && \
+    cd /workspace && git init && \
+    git config user.email "aide@pentest.local" && \
+    git config user.name "aide-pentest"
+
+ENV AIDE_HOST=0.0.0.0
+ENV AIDE_PORT=8000
+ENV AIDE_CALLBACK_HOST=
+ENV AIDE_CALLBACK_PORT=9999
+
+WORKDIR /workspace
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["worker", "--workspace", "/workspace", "--thread", "5"]
