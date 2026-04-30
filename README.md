@@ -6,7 +6,18 @@
 >
 > For Future 战队 / TCH 腾讯云黑客松第二届智能渗透挑战赛 / 线上第 7 名， 50/54 解题率。
 
-## 项目定位
+## 背景
+
+上一届比赛中，方案在 [tinyctfer](https://github.com/chainreactors/tinyctfer)：用轻量的工程约束验证 Agent 解题流程。
+
+这一届比赛分裂出两条路线：
+
+- [Cairn](https://github.com/oritera/Cairn)：面向渗透测试本质的智能渗透系统。
+- `aide`：从通用 Agent 运行时出发，通过场景 overlay 适配 pentest/CTF 工作流。
+
+`aide-for-pentest` 是第二条路线的公开骨架：保留可迁移的场景层，把仍在整理中的 `aide` core/runtime 与比赛私有信息剥离出去。
+
+## Intro
 
 `aide-for-pentest` 是aide在pentest场景的一次尝试。 
 
@@ -17,14 +28,6 @@
 本仓库就是我们为本次比赛做的所有的工作。 
 
 >  当前 `aide`  框架仍在整理中，即将开源。
-
-## 核心思想
-
-- **通用优先**：先构建能读代码、理解协议、调试错误、组合工具的通用 Agent，再落到安全场景。
-- **场景适配最小化**：安全能力通过任务说明、workspace 模板、工具和少量领域知识注入。
-- **工具统一抽象**：底层 executor 可以是 Codex、Claude Code 或自研 loop，但运行状态和工具层由 `aide` 统一管理。
-- **一题一环境**：每个目标拥有独立 workspace、memory、日志和 Kali worker，避免状态污染。
-- **Harness 可替换**：不同 pattern 对应不同思考与反馈策略，例如 `ralphloop`、`explore_plan_execute`、`ant_colony`。
 
 ## 场景适配
 
