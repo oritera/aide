@@ -50,113 +50,49 @@
 
 ---
 
-## Architecture & Core Modules
+## 工作原理
+
+`aide` 只做四件彼此解耦的事：**接进来跑（`intent-claw`）**、**按图执行（`intent-core`）**、**按目标差值驱动（`intent-lang`）**、**在 Python 里高效调工具（`MTP`）**；具体业务知识（如渗透测试）则通过 `profiles/` 挂载上去。
 
 ```mermaid
 flowchart TB
-    subgraph Entry["Entry & Domain Profiles"]
-        CLI["aide CLI / HTTP & AOP Gateway"]
-        PROF["profiles/pentest (Domain Profile / Overlay)"]
-    end
-
-    subgraph Claw["intent-claw (Orchestration Layer)"]
-        GW["ExecutionGateway · Workspaces · Sessions · Tasks · Channels · HITL · Cron"]
-    end
-
-    subgraph Runtime["Execution Engines"]
-        CORE["intent-core (APG Graph & Supervisor FSM)"]
-        LANG["intent-lang (Intent Logic DSL)"]
-    end
-
-    subgraph Tools["Tooling Runtime"]
-        MTP["MTP · Meta Tooling Protocol (Persistent Python Runtime)"]
-    end
-
-    CLI --> GW
-    PROF -. "patterns · skills · tasks · tools" .-> GW
-    GW --> CORE
-    GW --> LANG
-    CORE --> MTP
+    PROF["场景配置 · profiles/pentest\n领域任务 · 技能 · 工具 · 容器镜像"] -. "按需装配" .-> CLAW
+    CLAW["编排层 · intent-claw\n多工作区 · 会话 · 通道 · 人工审批 · 远程 Worker"]
+    CLAW --> CORE["图执行 · intent-core (APG)\nYAML 定义节点 + 自然语言条件边"]
+    CLAW --> LANG["意图逻辑 · intent-lang\n用 目标 - 现状 驱动循环"]
+    CORE --> MTP["工具运行时 · MTP\n持久化 Python 环境统一编排工具"]
     LANG --> CORE
 ```
 
-### 1. `intent-core` — APG（Agent Pattern Graph）与 Supervisor FSM
+### APG（[`src/intent_core/`](./src/intent_core/)）— 有约束、又有判断力的执行图
 
-源码：[`src/intent_core/`](./src/intent_core/) · 文档：[`apg-design.md`](./docs/intent-core/apg-design.md) · [`apg-supervisor-fsm.md`](./docs/intent-core/apg-supervisor-fsm.md) · [`event-system.md`](./docs/intent-core/event-system.md)
-
-APG 用 YAML 声明**状态节点**与**自然语言边条件**，运行时不把流程写死在代码里，而是由固定的 4 节点 **Supervisor FSM** 逐步解释执行，并统一适配多种底层 Executor（PydanticAI / Claude Code SDK / Codex / OpenCode / AIScan）：
+纯自由对话的 Agent 容易跑偏，写死代码又过于僵硬。APG 用 YAML 画出「理解意图 → 执行动作 → 评估进展 → 输出结果」的流程，**跳转条件用自然语言写**，让模型在框架内自主判断下一步，关键节点还可以暂停等待人工确认：
 
 ```mermaid
 flowchart LR
-    IN(["User Intent / Input"]) --> INIT["Intention Node\nParse & Frame Goal"]
-    INIT --> ACT["Action Node\nExecutor + MTP Tools"]
-    ACT --> EVAL{"Evaluation Node\nNL Edge Routing"}
-    EVAL -- "retry / next step" --> ACT
-    EVAL -. "checkpoint pause" .-> HITL(["HITL Review / Resume"])
-    HITL -. "human feedback" .-> EVAL
-    EVAL -- "goal satisfied" --> RES(["Result Node\nStructured Output"])
+    A(["收到任务"]) --> B["理解意图\nIntention"]
+    B --> C["执行动作\nAction + 工具"]
+    C --> D{"评估进展\n自然语言条件判断"}
+    D -- "未达标 / 继续尝试" --> C
+    D -. "需要确认" .-> H(["人工介入"])
+    H -. "反馈恢复" .-> D
+    D -- "目标达成" --> E(["输出结果\nResult"])
 ```
 
-- **4 类语义节点**：`intention`（意图解析）、`action`（工具与动作执行）、`evaluation`（条件评估与分支决策）、`result`（结果汇总）。
-- **天然支持暂停与恢复**：任何节点均可提交 Checkpoint 挂起执行，由人工或外环审批后原地恢复。
+底层可自由切换 PydanticAI / Claude Code / Codex / OpenCode 等执行器，详见 [`apg-design.md`](./docs/intent-core/apg-design.md) 与 [`apg-supervisor-fsm.md`](./docs/intent-core/apg-supervisor-fsm.md)。
 
-### 2. `intent-claw` — 类 Claw 编排与统一执行链
+### Intent Logic（[`src/intent_lang/`](./src/intent_lang/)）— 连图都不写，用「差值」驱动
 
-源码：[`src/intent_claw/`](./src/intent_claw/) · 文档：[`docs/intent-claw/README.md`](./docs/intent-claw/README.md) · [`gateway-api.md`](./docs/intent-claw/gateway-api.md) · [`docs/aop.md`](./docs/aop.md)
-
-面向长周期运行的多工作区编排底座，将外部事件统一收口到单条执行链路中：
+`aide` 中最具探索性的实验：不预先画流程图，只表达两件事——**世界现在是什么（`State` 事实集合）**、**想要达成什么（`goal`）**。只要 `goal - state` 不为空，就不断施加 `Intent` 补齐缺失的事实，直到全部满足：
 
 ```mermaid
 flowchart LR
-    SRC["CLI · GitHub · DingTalk · Webhook · Cron"] --> EG["ExecutionGateway"]
-    EG --> WS["Workspace Isolation\nSkills · Memory · Hooks"]
-    WS --> LOOP["AgentLoop & Session Store"]
-    LOOP --> EXEC["Local / Remote Worker"]
-    EXEC -. "AOP / SSE / WS Events" .-> SRC
+    G["目标事实 goal"] --> D{"计算缺失\ngoal - state"}
+    S["当前事实 state"] --> D
+    D -- "还有缺失" --> I["施加 Intent\n产出新事实"]
+    I --> S
+    D -- "全部满足" --> OK(["完成"])
 ```
-
-- **Workspace & Session**：隔离配置、记忆与持久化会话索引（[`concepts.md`](./docs/intent-claw/concepts.md)、[`workspace-lifecycle.md`](./docs/intent-claw/workspace-lifecycle.md)）。
-- **Gateway & Worker**：支持 HTTP / SSE / AOP WebSocket 协议与分布式 Worker 注册调度（[`scheduling.md`](./docs/intent-claw/scheduling.md)、[`hitl-bridge.md`](./docs/intent-claw/hitl-bridge.md)）。
-
-### 3. `MTP` — Meta Tooling Protocol
-
-独立仓库：[oritera/meta-tooling-protocol](https://github.com/oritera/meta-tooling-protocol) · Submodule：[`src/mtp/`](./src/mtp)
-
-MTP 用**持久化 Python 运行时**替代传统的单次 JSON-RPC 工具调用，将 OpenAPI / gRPC / 本地工具统一暴露为可组合、可循环、可保留中间状态的 Python API：
-
-```mermaid
-flowchart LR
-    AGENT["Agent (Single Turn)"] -- "Python orchestration code" --> PY["MTP Persistent Python Runtime\nShared State · Loops · Concurrency"]
-    PY --> T1["OpenAPI / gRPC SDKs"]
-    PY --> T2["Local & Domain Tools"]
-    PY -- "Compact structured result" --> AGENT
-```
-
-### 4. `intent-lang` & Intent Logic — 意图逻辑形式化 DSL
-
-源码：[`src/intent_lang/`](./src/intent_lang/) · 形式化推导：[`intent-logic.md`](./docs/intent-lang/intent-logic.md) · 使用指南：[`guide.md`](./docs/intent-lang/guide.md)
-
-`intent-lang` 是 `aide` 最具探索性的部分——APG 的**无图形式（Graph-free）**。它仅用两个原语描述并驱动 Agent 执行：**`State (ϕ)`**（世界状态的事实集合）与 **`Intent (∇)`**（推动事实产生的力）：
-
-```mermaid
-flowchart LR
-    GOAL["Target State (phi_target)"] --> DIFF["Deficiency: Delta = phi_target - phi"]
-    CUR["Current State (phi)"] --> DIFF
-    DIFF -- "Delta != empty" --> FORCE["Apply Intent: nabla(phi)"]
-    FORCE -- "new facts -> phi'" --> CUR
-    DIFF -- "Delta == empty" --> DONE(["Goal Satisfied"])
-```
-
-**Intent 六大代数定律（Python 运算符直映）**：
-
-| 运算符 | 符号 | 定律 | 语义 |
-|--------|------|------|------|
-| `()` | `∇(ϕ)` | 满足律（Satisfaction） | 施加力返回新状态；目标事实已满足则幂等跳过 |
-| `*` | `∇_B * ∇_A` | 传递律（Transitivity） | 串行组合，前一个输出状态作为下一个输入 |
-| `\|` | `∇_A \| ∇_B` | 合成律（Composition） | 并行组合，合并两分支产生的事实增量 |
-| `-` | `ϕ_target - ϕ` / `∇ - ϕ` | 匮乏律（Deficiency） | 计算缺失事实 / 残余力，驱动目标循环 |
-| `%` | `∇_cond % (∇_T, ∇_F)` | 分支律（Branching） | 基于评估结果动态选择执行分支 |
-| `~` | `~∇` | 逆行律（Inversion） | 生成回滚 Intent，撤销原操作效果 |
 
 ```python
 from intent_lang import Intent, State
@@ -164,10 +100,31 @@ from intent_lang import Intent, State
 goal  = State(intent="写一篇关于 AI 的报告，需要收集资料、分析数据、撰写正文")
 state = State()
 
-while (goal - state).facts:          # 匮乏 Δ = ϕ_target - ϕ ≠ ∅
+while (goal - state).facts:          # 只要还缺事实，就继续推进
     target = sorted((goal - state).facts)[0]
     state  = Intent(intent=f"完成子任务: {target}")(state)
 ```
+
+串行（`*`）、并行（`|`）、差值（`-`）、分支（`%`）、回滚（`~`）均直接映射为 Python 运算符，完整形式化推导见 [`intent-logic.md`](./docs/intent-lang/intent-logic.md) 与 [`guide.md`](./docs/intent-lang/guide.md)。
+
+### MTP（[oritera/meta-tooling-protocol](https://github.com/oritera/meta-tooling-protocol) · [`src/mtp/`](./src/mtp)）— 用 Python 替代「乒乓式」工具调用
+
+传统工具调用每执行一步都要和模型往返一次，既慢又费上下文。MTP 给模型一个**持久化 Python 运行时**，把各类 API 和本地工具变成可直接编写的 Python 函数——模型一次写完循环、过滤和并发逻辑，只把精简结果带回对话：
+
+```mermaid
+flowchart LR
+    M["模型单轮输出\n一段 Python 编排代码"] --> P["MTP 持久化 Python 环境\n保留变量 · 循环 · 并发调工具"]
+    P -- "返回精简结果" --> M
+```
+
+### 编排层（[`src/intent_claw/`](./src/intent_claw/)）— 让 Agent 常驻、可协同、可扩展
+
+负责把上面的执行能力跑成真正的工程系统：
+- **多入口接入**：命令行、HTTP/SSE/AOP 接口、GitHub、钉钉、Webhook、定时任务统一进入同一条执行链。
+- **工作区隔离**：每个项目独立管理记忆、技能与持久化会话，互不污染。
+- **分布式 Worker**：支持本地直跑，也支持把任务派发到隔离容器或远程机器（如 `profiles/pentest` 的 Kali Worker）。
+
+完整设计文档见 [`docs/intent-claw/README.md`](./docs/intent-claw/README.md) 与 [`docs/README.md`](./docs/README.md)。
 
 ---
 
