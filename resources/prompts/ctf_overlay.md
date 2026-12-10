@@ -54,12 +54,14 @@ fs.shell(command="whatweb -a 3 <target>")    # 技术栈指纹
 
 ### 4. 产品识别后的一跳展开
 
-识别出具体产品/框架后，优先查 nuclei 模板：
+识别出具体产品/框架后，**必须**查知识库（参见 ctf-ops skill 三层 POC 结构）：
 ```python
-nuclei_templates.search(pattern="<产品名>")
+fs.shell(command="rg -i '<产品名>' /pentest/knowledge/curated/")  # 层1 攻击指南
+nuclei_templates.search(pattern="<产品名>")                       # 层2 nuclei 模板
+hacktricks.search(pattern="<产品名>")                             # 层3 HackTricks
 ```
 搜索范围包括：产品名、厂商名、框架/运行时/依赖名、已知 CVE 别名。
-如果 MCP 工具报 rg not found，用 `fs.shell(command="rg ...")` 直接搜索 nuclei 模板目录。
+如果 MCP 工具报 rg not found，用 `fs.shell(command="rg ...")` 直接搜索对应目录。
 然后用 nuclei 跑匹配的模板：
 ```python
 fs.shell(command="nuclei -u <target> -t <template_path> -timeout 30 -nc")

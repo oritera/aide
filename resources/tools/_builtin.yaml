@@ -1,0 +1,13 @@
+# Tool resource directories enabled automatically for every workspace.
+# Workspace additions are declared as namespace/toolset keys in .aide/tools.yaml:
+#   toolsets:
+#     - mtp/browser
+builtin:
+  - fs
+  - memory
+  - checkpoint
+  - team
+  - handoff
+  - channel
+  - trace
+  - system

@@ -1,10 +1,11 @@
 name: ctf
 description: Multi-strategy CTF solver (ant-colony + EPE + ralphloop)
-builtin_tools:
-  - nuclei_templates
-  - task
-  - agent
-  - browser
+toolsets:
+  - hacktricks/hacktricks
+  - nuclei_templates/nuclei_templates
+  - aide/task_pool
+  - aide/agent
+  - mtp/browser
 resources:
   skills:
     - ctf-ops

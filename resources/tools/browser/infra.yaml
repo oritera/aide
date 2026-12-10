@@ -1,0 +1,31 @@
+infras:
+- type: python
+  name: browser
+  path: .
+  description: "Interactive browser automation tools"
+  metadata:
+    exports:
+      - start
+      - stop
+      - close_tab
+      - tabs
+      - resize
+      - wait_for
+      - save_pdf
+      - install
+      - go
+      - back
+      - click
+      - type
+      - hover
+      - drag
+      - press_key
+      - select_option
+      - fill_form
+      - upload_file
+      - handle_dialog
+      - snapshot
+      - screenshot
+      - evaluate
+      - console_messages
+      - network_requests

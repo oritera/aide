@@ -1,0 +1,16 @@
+name: debate_worker
+description: Single-shot IOA debate worker protocol message writer.
+max_steps: 1
+nodes:
+- id: write_claim
+  type: intention
+  name: Write Debate Claim
+  prompt: |
+    Execute exactly one debate worker turn from the user input and task
+    instructions. Use the participant_node_id provided in source_data as your
+    stable IOA identity; do not register a fresh debate-pro, debate-con, or
+    debate-analyst node unless source_data explicitly says standalone: true.
+    Join the provided IOA space with that node id, read the debate context,
+    send exactly one debate protocol message required by the task instructions
+    using ioa_send(..., ref_messages=[...]), and return the IOA message id plus
+    a brief summary. Do not put refs only inside the message content.

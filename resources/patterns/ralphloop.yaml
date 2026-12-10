@@ -5,8 +5,9 @@ nodes:
   type: intention
   name: RalphLoop Start
   prompt: |
-    Understand the user's objective and start the first attempt.
+    Understand the user's objective and prepare the first action attempt.
     Preserve useful context for possible retries.
+    Do not perform the task work in this node; the Action node executes it.
   edge:
   - to: run
     condition: start loop

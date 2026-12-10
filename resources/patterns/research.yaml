@@ -1,0 +1,54 @@
+name: research
+description: Define research scope, gather information, synthesise report.
+max_steps: 15
+nodes:
+- id: scope
+  type: intention
+  name: Define Scope
+  prompt: |
+    Clarify the research question and define the scope.
+    Return data with:
+    - question: the precise research question
+    - sub_questions: list of sub-questions to investigate
+    - sources_strategy: where and how to gather information
+  edge:
+  - to: gather
+    condition: scope defined
+
+- id: gather
+  type: action
+  name: Gather Information
+  prompt: |
+    Investigate the next sub-question using available tools
+    (web search, file reading, code analysis, etc.).
+    Return data with:
+    - sub_question: which sub-question was addressed
+    - findings: key facts and evidence collected
+    - remaining_questions: sub-questions not yet addressed
+  edge:
+  - to: gather
+    condition: sub-questions remain unanswered
+  - to: synthesise
+    condition: all sub-questions addressed and coverage is sufficient
+
+- id: synthesise
+  type: action
+  name: Synthesise Report
+  prompt: |
+    Combine all gathered findings into a coherent report.
+    Structure the report with sections, key takeaways, and
+    references to sources where applicable.
+    Return data with:
+    - report: the full synthesised report
+  edge:
+  - to: synthesise
+    condition: synthesis needs refinement
+  - to: done
+    condition: report ready
+
+- id: done
+  type: result
+  name: Research Complete
+  prompt: |
+    A coherent, well-sourced research report that fully addresses
+    the original research question and all sub-questions.

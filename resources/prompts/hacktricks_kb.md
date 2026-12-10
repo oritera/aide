@@ -1,0 +1,849 @@
+## HackTricks Knowledge Base Index
+
+Source: `/root/hacktricks/src/`
+Use `grep` or `read` tools to access full content.
+
+### AI Security (LLM architecture, model RCE, MCP servers, fuzzing, prompt injection, deep learning)
+
+- **AI-Assisted Fuzzing & Automated Vulnerability Discovery**: `AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md`
+- **Burp MCP: LLM-assisted traffic review**: `AI/AI-Burp-MCP.md`
+- **Deep Learning**: `AI/AI-Deep-Learning.md`
+- **MCP Servers**: `AI/AI-MCP-Servers.md`
+- **Model Data Preparation & Evaluation**: `AI/AI-Model-Data-Preparation-and-Evaluation.md`
+- **Models RCE**: `AI/AI-Models-RCE.md`
+- **AI Prompts**: `AI/AI-Prompts.md`
+- **Reinforcement Learning Algorithms**: `AI/AI-Reinforcement-Learning-Algorithms.md`
+- **AI Risks**: `AI/AI-Risk-Frameworks.md`
+- **Supervised Learning Algorithms**: `AI/AI-Supervised-Learning-Algorithms.md`
+- **Unsupervised Learning Algorithms**: `AI/AI-Unsupervised-Learning-Algorithms.md`
+- **0. Basic LLM Concepts**: `AI/AI-llm-architecture/0.-basic-llm-concepts.md`
+- **1. Tokenizing**: `AI/AI-llm-architecture/1.-tokenizing.md`
+- **2. Data Sampling**: `AI/AI-llm-architecture/2.-data-sampling.md`
+- **3. Token Embeddings**: `AI/AI-llm-architecture/3.-token-embeddings.md`
+- **4. Attention Mechanisms**: `AI/AI-llm-architecture/4.-attention-mechanisms.md`
+- **5. LLM Architecture**: `AI/AI-llm-architecture/5.-llm-architecture.md`
+- **6. Pre-training & Loading models**: `AI/AI-llm-architecture/6.-pre-training-and-loading-models.md`
+- **7.0. LoRA Improvements in fine-tuning**: `AI/AI-llm-architecture/7.0.-lora-improvements-in-fine-tuning.md`
+- **7.1. Fine-Tuning for Classification**: `AI/AI-llm-architecture/7.1.-fine-tuning-for-classification.md`
+- **7.2. Fine-Tuning to follow instructions**: `AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md`
+- **AI in Cybersecurity (Overview)**: `AI/README.md`
+
+### Binary Exploitation (stack overflow, ROP, format strings, heap exploitation, kernel exploitation, Chrome exploiting)
+
+- **WWW2Exec - __malloc_hook & __free_hook**: `binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`
+- **WWW2Exec - GOT/PLT**: `binary-exploitation/arbitrary-write-2-exec/aw2exec-got-plt.md`
+- **WWW2Exec - sips ICC Profile Out-of-Bounds Write (CVE-2024-44236)**: `binary-exploitation/arbitrary-write-2-exec/aw2exec-sips-icc-profile.md`
+- **WWW2Exec - .dtors & .fini_array**: `binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md`
+- **WWW2Exec - atexit(), TLS Storage & Other mangled Pointers**: `binary-exploitation/arbitrary-write-2-exec/www2exec-atexit.md`
+- **Array Indexing**: `binary-exploitation/array-indexing.md`
+- **ELF Basic Information**: `binary-exploitation/basic-stack-binary-exploitation-methodology/elf-tricks.md`
+- **PwnTools**: `binary-exploitation/basic-stack-binary-exploitation-methodology/tools/pwntools.md`
+- **Chrome Exploiting**: `binary-exploitation/chrome-exploiting.md`
+- **Ret2plt**: `binary-exploitation/common-binary-protections-and-bypasses/aslr/ret2plt.md`
+- **Ret2ret & Ret2pop**: `binary-exploitation/common-binary-protections-and-bypasses/aslr/ret2ret.md`
+- **CET & Shadow Stack**: `binary-exploitation/common-binary-protections-and-bypasses/cet-and-shadow-stack.md`
+- **Libc Protections**: `binary-exploitation/common-binary-protections-and-bypasses/libc-protections.md`
+- **Memory Tagging Extension (MTE)**: `binary-exploitation/common-binary-protections-and-bypasses/memory-tagging-extension-mte.md`
+- **No-exec / NX**: `binary-exploitation/common-binary-protections-and-bypasses/no-exec-nx.md`
+- **BF Addresses in the Stack**: `binary-exploitation/common-binary-protections-and-bypasses/pie/bypassing-canary-and-pie.md`
+- **Relro**: `binary-exploitation/common-binary-protections-and-bypasses/relro.md`
+- **BF Forked & Threaded Stack Canaries**: `binary-exploitation/common-binary-protections-and-bypasses/stack-canaries/bf-forked-stack-canaries.md`
+- **Print Stack Canary**: `binary-exploitation/common-binary-protections-and-bypasses/stack-canaries/print-stack-canary.md`
+- **Unsafe Relocation Fixups in Asset Loaders**: `binary-exploitation/common-exploiting-problems-unsafe-relocation-fixups.md`
+- **Common Exploiting Problems**: `binary-exploitation/common-exploiting-problems.md`
+- **Format Strings - Arbitrary Read Example**: `binary-exploitation/format-strings/format-strings-arbitrary-read-example.md`
+- **Format Strings Template**: `binary-exploitation/format-strings/format-strings-template.md`
+- **FreeBSD ptrace RFI and vm_map PROT_EXEC bypass (PS5 case study)**: `binary-exploitation/freebsd-ptrace-rfi-vm_map-prot_exec-bypass-ps5.md`
+- **Integer Overflow**: `binary-exploitation/integer-overflow-and-underflow.md`
+- **CVE-2021-30807: IOMobileFrameBuffer OOB**: `binary-exploitation/ios-exploiting/CVE-2020-27950-mach_msg_trailer_t.md`
+- **CVE-2021-30807: IOMobileFrameBuffer OOB**: `binary-exploitation/ios-exploiting/CVE-2021-30807-IOMobileFrameBuffer.md`
+- **iMessage Media Parser Zero-Click → CoreAudio RCE → PAC/RPAC → Kernel → CryptoTokenKit Abuse**: `binary-exploitation/ios-exploiting/imessage-media-parser-zero-click-coreaudio-pac-bypass.md`
+- **iOS How to Connect to Corellium**: `binary-exploitation/ios-exploiting/ios-corellium.md`
+- **iOS How to Connect to Corellium**: `binary-exploitation/ios-exploiting/ios-example-heap-exploit.md`
+- **iOS Physical Use After Free via IOSurface**: `binary-exploitation/ios-exploiting/ios-physical-uaf-iosurface.md`
+- **WebKit DFG Store-Barrier UAF + ANGLE PBO OOB (iOS 26.1)**: `binary-exploitation/ios-exploiting/webkit-dfg-store-barrier-uaf-angle-oob.md`
+- **Bins & Memory Allocations**: `binary-exploitation/libc-heap/bins-and-memory-allocations.md`
+- **Double Free**: `binary-exploitation/libc-heap/double-free.md`
+- **Fast Bin Attack**: `binary-exploitation/libc-heap/fast-bin-attack.md`
+- **GNU obstack function-pointer hijack**: `binary-exploitation/libc-heap/gnu-obstack-function-pointer-hijack.md`
+- **free**: `binary-exploitation/libc-heap/heap-memory-functions/free.md`
+- **Heap Functions Security Checks**: `binary-exploitation/libc-heap/heap-memory-functions/heap-functions-security-checks.md`
+- **malloc & sysmalloc**: `binary-exploitation/libc-heap/heap-memory-functions/malloc-and-sysmalloc.md`
+- **unlink**: `binary-exploitation/libc-heap/heap-memory-functions/unlink.md`
+- **Heap Overflow**: `binary-exploitation/libc-heap/heap-overflow.md`
+- **House of Einherjar**: `binary-exploitation/libc-heap/house-of-einherjar.md`
+- **House of Force**: `binary-exploitation/libc-heap/house-of-force.md`
+- **House of Lore | Small bin Attack**: `binary-exploitation/libc-heap/house-of-lore.md`
+- **House of Orange**: `binary-exploitation/libc-heap/house-of-orange.md`
+- **House of Rabbit**: `binary-exploitation/libc-heap/house-of-rabbit.md`
+- **House of Roman**: `binary-exploitation/libc-heap/house-of-roman.md`
+- **House of Spirit**: `binary-exploitation/libc-heap/house-of-spirit.md`
+- **Large Bin Attack**: `binary-exploitation/libc-heap/large-bin-attack.md`
+- **Off by one overflow**: `binary-exploitation/libc-heap/off-by-one-overflow.md`
+- **Overwriting a freed chunk**: `binary-exploitation/libc-heap/overwriting-a-freed-chunk.md`
+- **Tcache Bin Attack**: `binary-exploitation/libc-heap/tcache-bin-attack.md`
+- **Unlink Attack**: `binary-exploitation/libc-heap/unlink-attack.md`
+- **Unsorted Bin Attack**: `binary-exploitation/libc-heap/unsorted-bin-attack.md`
+- **First Fit**: `binary-exploitation/libc-heap/use-after-free/first-fit.md`
+- **VirtualBox Slirp NAT Packet Heap Exploitation**: `binary-exploitation/libc-heap/virtualbox-slirp-nat-packet-heap-exploitation.md`
+- **Adreno A7xx SDS->RB privilege bypass (GPU SMMU takeover to Kernel R/W)**: `binary-exploitation/linux-kernel-exploitation/adreno-a7xx-sds-rb-priv-bypass-gpu-smmu-kernel-rw.md`
+- **AF_UNIX MSG_OOB UAF & SKB-based kernel primitives**: `binary-exploitation/linux-kernel-exploitation/af-unix-msg-oob-uaf-skb-primitives.md`
+- **Linux arm64 Static Linear Map KASLR Bypass**: `binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md`
+- **ksmbd streams_xattr OOB write → local LPE (CVE-2025-37947)**: `binary-exploitation/linux-kernel-exploitation/ksmbd-streams_xattr-oob-write-cve-2025-37947.md`
+- **Pixel BigWave BIGO timeout race UAF → 2KB kernel write from mediacodec**: `binary-exploitation/linux-kernel-exploitation/pixel-bigwave-bigo-job-timeout-uaf-kernel-write.md`
+- **POSIX CPU Timers TOCTOU race (CVE-2025-38352)**: `binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`
+- **BROP - Blind Return Oriented Programming**: `binary-exploitation/rop-return-oriented-programing/brop-blind-return-oriented-programming.md`
+- **Ret2csu**: `binary-exploitation/rop-return-oriented-programing/ret2csu.md`
+- **Ret2dlresolve**: `binary-exploitation/rop-return-oriented-programing/ret2dlresolve.md`
+- **Ret2esp / Ret2reg**: `binary-exploitation/rop-return-oriented-programing/ret2esp-ret2reg.md`
+- **One Gadget**: `binary-exploitation/rop-return-oriented-programing/ret2lib/one-gadget.md`
+- **Ret2lib + Printf leak - ARM64**: `binary-exploitation/rop-return-oriented-programing/ret2lib/ret2lib-printf-leak-arm64.md`
+- **Leaking libc - template**: `binary-exploitation/rop-return-oriented-programing/ret2lib/rop-leaking-libc-address/rop-leaking-libc-template.md`
+- **Ret2vDSO**: `binary-exploitation/rop-return-oriented-programing/ret2vdso.md`
+- **Ret2syscall - ARM64**: `binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/ret2syscall-arm64.md`
+- **{{#include ../../../banners/hacktricks-training.md}}**: `binary-exploitation/rop-return-oriented-programing/srop-sigreturn-oriented-programming/srop-arm64.md`
+- **Pointer Redirecting**: `binary-exploitation/stack-overflow/pointer-redirecting.md`
+- **Ret2win - arm64**: `binary-exploitation/stack-overflow/ret2win/ret2win-arm64.md`
+- **Stack Pivoting**: `binary-exploitation/stack-overflow/stack-pivoting.md`
+- **Stack Shellcode - arm64**: `binary-exploitation/stack-overflow/stack-shellcode/stack-shellcode-arm64.md`
+- **Uninitialized Variables**: `binary-exploitation/stack-overflow/uninitialized-variables.md`
+- **Windows SEH-based Stack Overflow Exploitation (nSEH/SEH)**: `binary-exploitation/stack-overflow/windows-seh-overflow.md`
+- **VMware Workstation PVSCSI LFH Escape (VMware-vmx on Windows 11)**: `binary-exploitation/vmware-workstation-pvscsi-lfh-escape.md`
+- **Windows Exploiting (Basic Guide - OSCP lvl)**: `binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md`
+- **Vectored Overloading PE Injection**: `binary-exploitation/windows-vectored-overloading.md`
+
+### Blockchain & Web3 (smart contract security, DeFi, AMM exploits, ERC-4337)
+
+- **DeFi/AMM Exploitation: Uniswap v4 Hook Precision/Rounding Abuse**: `blockchain/blockchain-and-crypto-currencies/defi-amm-hook-precision.md`
+- **DeFi AMM Accounting Bugs & Virtual Balance Cache Exploitation**: `blockchain/blockchain-and-crypto-currencies/defi-amm-virtual-balance-cache-exploitation.md`
+- **ERC-4337 Smart Account Security Pitfalls**: `blockchain/blockchain-and-crypto-currencies/erc-4337-smart-account-security-pitfalls.md`
+- **Value-Centric Web3 Red Teaming (MITRE AADAPT)**: `blockchain/blockchain-and-crypto-currencies/value-centric-web3-red-teaming.md`
+- **Web3 Signing Workflow Compromise & Safe Delegatecall Proxy Takeover**: `blockchain/blockchain-and-crypto-currencies/web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md`
+- **Mutation Testing for Solidity with Slither (slither-mutate)**: `blockchain/smart-contract-security/mutation-testing-with-slither.md`
+
+### Cryptography (hashes, TLS/certificates, public key, symmetric, CTF crypto, crypto in malware)
+
+- **Crypto (Overview)**: `crypto/README.md`
+
+### Generic Hacking (reverse shells, tunneling, port forwarding, exfiltration, brute force)
+
+- **Archive Extraction Path Traversal ("Zip-Slip" / WinRAR CVE-2025-8088)**: `generic-hacking/archive-extraction-path-traversal.md`
+- **Brute Force - CheatSheet**: `generic-hacking/brute-force.md`
+- **eSIM / Java Card VM Exploitation**: `generic-hacking/esim-javacard-exploitation.md`
+- **Exfiltration**: `generic-hacking/exfiltration.md`
+- **Expose local to the internet**: `generic-hacking/reverse-shells/expose-local-to-the-internet.md`
+- **Full TTYs**: `generic-hacking/reverse-shells/full-ttys.md`
+- **Shells - Linux**: `generic-hacking/reverse-shells/linux.md`
+- **MSFVenom - CheatSheet**: `generic-hacking/reverse-shells/msfvenom.md`
+- **Shells - Windows**: `generic-hacking/reverse-shells/windows.md`
+- **Search Exploits**: `generic-hacking/search-exploits.md`
+- **Tunneling and Port Forwarding**: `generic-hacking/tunneling-and-port-forwarding.md`
+
+### General Methodology (recon, forensics, phishing, wifi pentesting, network pentesting, Python sandbox escape, fuzzing)
+
+- **AdaptixC2 Configuration Extraction and TTPs**: `generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md`
+- **Anti-Forensic Techniques**: `generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md`
+- **Docker Forensics**: `generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md`
+- **File Integrity Monitoring**: `generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md`
+- **Image Acquisition & Mount**: `generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md`
+- **iOS Backup Forensics (Messaging‑centric triage)**: `generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md`
+- **Linux Forensics**: `generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md`
+- **Malware Analysis**: `generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md`
+- **Volatility - CheatSheet**: `generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/volatility-cheatsheet.md`
+- **File/Data Carving & Recovery Tools**: `generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md`
+- **DNSCat pcap analysis**: `generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md`
+- **Suricata & Iptables cheatsheet**: `generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md`
+- **USB Keystrokes**: `generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md`
+- **Wifi Pcap Analysis**: `generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md`
+- **Wireshark tricks**: `generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md`
+- **Decompile compiled python binaries (exe, elf) - Retreive from .pyc**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md`
+- **Browser Artifacts**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md`
+- **Desobfuscation Techniques for VBS Files**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/desofuscation-vbs-cscript.exe.md`
+- **Discord Cache Forensics (Chromium Simple Cache)**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/discord-cache-forensics.md`
+- **Local Cloud Storage**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/local-cloud-storage.md`
+- **Mach-O Entitlements Extraction & IPSW Indexing**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/mach-o-entitlements-and-ipsw-indexing.md`
+- **Office file analysis**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md`
+- **PDF File analysis**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/pdf-file-analysis.md`
+- **PNG Tricks**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/png-tricks.md`
+- **Structural File‑Format Exploit Detection (0‑Click Chains)**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/structural-file-format-exploit-detection.md`
+- **SVG/Font Glyph Analysis & Web DRM Deobfuscation (Raster Hashing + SSIM)**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/svg-font-glyph-analysis-and-web-drm-deobfuscation.md`
+- **Video and Audio File Analysis**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/video-and-audio-file-analysis.md`
+- **ZIPs tricks**: `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md`
+- **Interesting Windows Registry Keys**: `generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md`
+- **Database leaks**: `generic-methodologies-and-resources/external-recon-methodology/database-leaks.md`
+- **Github Dorks & Leaks**: `generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md`
+- **Wide Source Code Search**: `generic-methodologies-and-resources/external-recon-methodology/wide-source-code-search.md`
+- **Fuzzing Methodology**: `generic-methodologies-and-resources/fuzzing.md`
+- **Pentesting Methodology**: `generic-methodologies-and-resources/pentesting-methodology.md`
+- **DHCPv6**: `generic-methodologies-and-resources/pentesting-network/dhcpv6.md`
+- **EIGRP Attacks**: `generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md`
+- **GLBP & HSRP Attacks**: `generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md`
+- **IDS/IPS Evasion Techniques**: `generic-methodologies-and-resources/pentesting-network/ids-evasion.md`
+- **Lateral VLAN Segmentation Bypass**: `generic-methodologies-and-resources/pentesting-network/lateral-vlan-segmentation-bypass.md`
+- **Network Protocols**: `generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md`
+- **Nmap Summary (ESP)**: `generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md`
+- **Pentesting IPv6**: `generic-methodologies-and-resources/pentesting-network/pentesting-ipv6.md`
+- **Spoofing LLMNR, NBT-NS, mDNS/DNS and WPAD and Relay Attacks**: `generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md`
+- **Spoofing SSDP and UPnP Devices with EvilSSDP**: `generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md`
+- **Telecom Network Exploitation (GTP / Roaming Environments)**: `generic-methodologies-and-resources/pentesting-network/telecom-network-exploitation.md`
+- **WebRTC DoS**: `generic-methodologies-and-resources/pentesting-network/webrtc-dos.md`
+- **Enable NexMon Monitor Mode & Packet Injection on Android (Broadcom chips)**: `generic-methodologies-and-resources/pentesting-wifi/enable-nexmon-monitor-and-injection-on-android.md`
+- **Evil Twin EAP-TLS**: `generic-methodologies-and-resources/pentesting-wifi/evil-twin-eap-tls.md`
+- **AI Agent Abuse: Local AI CLI Tools & MCP (Claude/Gemini/Codex/Warp)**: `generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md`
+- **AI Agent Mode Phishing: Abusing Hosted Agent Browsers (AI‑in‑the‑Middle)**: `generic-methodologies-and-resources/phishing-methodology/ai-agent-mode-phishing-abusing-hosted-agent-browsers.md`
+- **Clipboard Hijacking (Pastejacking) Attacks**: `generic-methodologies-and-resources/phishing-methodology/clipboard-hijacking.md`
+- **Cloning a Website**: `generic-methodologies-and-resources/phishing-methodology/clone-a-website.md`
+- **Detecting Phishing**: `generic-methodologies-and-resources/phishing-methodology/detecting-phising.md`
+- **Discord Invite Hijacking**: `generic-methodologies-and-resources/phishing-methodology/discord-invite-hijacking.md`
+- **Homograph / Homoglyph Attacks in Phishing**: `generic-methodologies-and-resources/phishing-methodology/homograph-attacks.md`
+- **Mobile Phishing & Malicious App Distribution (Android & iOS)**: `generic-methodologies-and-resources/phishing-methodology/mobile-phishing-malicious-apps.md`
+- **Phishing Files & Documents**: `generic-methodologies-and-resources/phishing-methodology/phishing-documents.md`
+- **Basic Python**: `generic-methodologies-and-resources/python/basic-python.md`
+- **Bruteforce Hash Few Chars**: `generic-methodologies-and-resources/python/bruteforce-hash-few-chars.md`
+- **Js2Py sandbox escape (CVE-2024-28397)**: `generic-methodologies-and-resources/python/bypass-python-sandboxes/js2py-sandbox-escape-cve-2024-28397.md`
+- **LOAD_NAME / LOAD_CONST opcode OOB Read**: `generic-methodologies-and-resources/python/bypass-python-sandboxes/load_name-load_const-opcode-oob-read.md`
+- **ReportLab/xhtml2pdf [[[...]]] expression-evaluation RCE (CVE-2023-33733)**: `generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md`
+- **Class Pollution (Python's Prototype Pollution)**: `generic-methodologies-and-resources/python/class-pollution-pythons-prototype-pollution.md`
+- **Keras Model Deserialization RCE and Gadget Hunting**: `generic-methodologies-and-resources/python/keras-model-deserialization-rce-and-gadget-hunting.md`
+- **Pyscript**: `generic-methodologies-and-resources/python/pyscript.md`
+- **Python Internal Read Gadgets**: `generic-methodologies-and-resources/python/python-internal-read-gadgets.md`
+- **venv**: `generic-methodologies-and-resources/python/venv.md`
+- **Web Requests**: `generic-methodologies-and-resources/python/web-requests.md`
+- **Delivery Receipt Side-Channel Attacks in E2EE Messengers**: `generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md`
+- **Threat Modeling**: `generic-methodologies-and-resources/threat-modeling.md`
+
+### Hardware & Physical (firmware analysis, physical attacks, GUI escape, bootloader)
+
+- **Escaping from KIOSKs**: `hardware-physical-access/escaping-from-gui-applications.md`
+- **MediaTek bl2_ext Secure-Boot Bypass (EL3 Code Execution)**: `hardware-physical-access/firmware-analysis/android-mediatek-secure-boot-bl2_ext-bypass-el3.md`
+- **Bootloader Testing**: `hardware-physical-access/firmware-analysis/bootloader-testing.md`
+- **Firmware Integrity**: `hardware-physical-access/firmware-analysis/firmware-integrity.md`
+- **MediaTek XFlash Carbonara DA2 Hash Bypass**: `hardware-physical-access/firmware-analysis/mediatek-xflash-carbonara-da2-hash-bypass.md`
+- **Synology PAT/SPK Encrypted Archive Decryption**: `hardware-physical-access/firmware-analysis/synology-encrypted-archive-decryption.md`
+- **Physical Attacks**: `hardware-physical-access/physical-attacks.md`
+
+### Linux (privilege escalation, container escape, bash bypass, capabilities, SUID, cron, post-exploitation)
+
+- **DDexec / EverythingExec**: `linux-hardening/bypass-bash-restrictions/bypass-fs-protections-read-only-no-exec-distroless/ddexec.md`
+- **FreeIPA Pentesting**: `linux-hardening/freeipa-pentesting.md`
+- **Linux Basics**: `linux-hardening/linux-basics.md`
+- **Linux Environment Variables**: `linux-hardening/linux-environment-variables.md`
+- **PAM - Pluggable Authentication Modules**: `linux-hardening/linux-post-exploitation/pam-pluggable-authentication-modules.md`
+- **Checklist - Linux Privilege Escalation**: `linux-hardening/linux-privilege-escalation-checklist.md`
+- **Android Rooting Frameworks (KernelSU/Magisk) Manager Auth Bypass & Syscall Hook Abuse**: `linux-hardening/privilege-escalation/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`
+- **Cisco - vmanage**: `linux-hardening/privilege-escalation/cisco-vmanage.md`
+- **Assessment And Hardening**: `linux-hardening/privilege-escalation/container-security/assessment-and-hardening.md`
+- **Runtime Authorization Plugins**: `linux-hardening/privilege-escalation/container-security/authorization-plugins.md`
+- **Distroless Containers**: `linux-hardening/privilege-escalation/container-security/distroless.md`
+- **Image Security, Signing, And Secrets**: `linux-hardening/privilege-escalation/container-security/image-security-and-secrets.md`
+- **Escaping From `--privileged` Containers**: `linux-hardening/privilege-escalation/container-security/privileged-containers.md`
+- **AppArmor**: `linux-hardening/privilege-escalation/container-security/protections/apparmor.md`
+- **Linux Capabilities In Containers**: `linux-hardening/privilege-escalation/container-security/protections/capabilities.md`
+- **cgroups**: `linux-hardening/privilege-escalation/container-security/protections/cgroups.md`
+- **Masked Paths**: `linux-hardening/privilege-escalation/container-security/protections/masked-paths.md`
+- **cgroup Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/cgroup-namespace.md`
+- **IPC Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/ipc-namespace.md`
+- **Mount Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/mount-namespace.md`
+- **Network Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/network-namespace.md`
+- **PID Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/pid-namespace.md`
+- **Time Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/time-namespace.md`
+- **User Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/user-namespace.md`
+- **UTS Namespace**: `linux-hardening/privilege-escalation/container-security/protections/namespaces/uts-namespace.md`
+- **`no_new_privs`**: `linux-hardening/privilege-escalation/container-security/protections/no-new-privileges.md`
+- **Read-Only System Paths**: `linux-hardening/privilege-escalation/container-security/protections/read-only-paths.md`
+- **seccomp**: `linux-hardening/privilege-escalation/container-security/protections/seccomp.md`
+- **SELinux**: `linux-hardening/privilege-escalation/container-security/protections/selinux.md`
+- **Runtime API And Daemon Exposure**: `linux-hardening/privilege-escalation/container-security/runtime-api-and-daemon-exposure.md`
+- **Container Runtimes, Engines, Builders, And Sandboxes**: `linux-hardening/privilege-escalation/container-security/runtimes-and-engines.md`
+- **Sensitive Host Mounts**: `linux-hardening/privilege-escalation/container-security/sensitive-host-mounts.md`
+- **Containerd (ctr) Privilege Escalation**: `linux-hardening/privilege-escalation/containerd-ctr-privilege-escalation.md`
+- **D-Bus Enumeration & Command Injection Privilege Escalation**: `linux-hardening/privilege-escalation/d-bus-enumeration-and-command-injection-privilege-escalation.md`
+- **Node inspector/CEF debug abuse**: `linux-hardening/privilege-escalation/electron-cef-chromium-debugger-abuse.md`
+- **Escaping from Jails**: `linux-hardening/privilege-escalation/escaping-from-limited-bash.md`
+- **euid, ruid, suid**: `linux-hardening/privilege-escalation/euid-ruid-suid.md`
+- **lxd/lxc Group - Privilege escalation**: `linux-hardening/privilege-escalation/interesting-groups-linux-pe/lxd-privilege-escalation.md`
+- **ld.so privesc exploit example**: `linux-hardening/privilege-escalation/ld.so.conf-example.md`
+- **Linux Active Directory**: `linux-hardening/privilege-escalation/linux-active-directory.md`
+- **Linux Capabilities**: `linux-hardening/privilege-escalation/linux-capabilities.md`
+- **POSIX CPU Timers TOCTOU race (CVE-2025-38352)**: `linux-hardening/privilege-escalation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`
+- **Logstash Privilege Escalation**: `linux-hardening/privilege-escalation/logstash.md`
+- **NFS No Root Squash Misconfiguration Privilege Escalation**: `linux-hardening/privilege-escalation/nfs-no_root_squash-misconfiguration-pe.md`
+- **Payloads to execute**: `linux-hardening/privilege-escalation/payloads-to-execute.md`
+- **RunC Privilege Escalation**: `linux-hardening/privilege-escalation/runc-privilege-escalation.md`
+- **SELinux**: `linux-hardening/privilege-escalation/selinux.md`
+- **Socket Command Injection**: `linux-hardening/privilege-escalation/socket-command-injection.md`
+- **Splunk LPE and Persistence**: `linux-hardening/privilege-escalation/splunk-lpe-and-persistence.md`
+- **SSH Agent Forwarding Exploitation**: `linux-hardening/privilege-escalation/ssh-forward-agent-exploitation.md`
+- **VMware Tools service discovery LPE (CWE-426) via regex-based binary discovery (CVE-2025-41244)**: `linux-hardening/privilege-escalation/vmware-tools-service-discovery-untrusted-search-path-cve-2025-41244.md`
+- **Wildcards Spare Tricks**: `linux-hardening/privilege-escalation/wildcards-spare-tricks.md`
+- **Arbitrary File Write to Root**: `linux-hardening/privilege-escalation/write-to-root.md`
+- **Useful Linux Commands**: `linux-hardening/useful-linux-commands.md`
+
+### macOS (security protections, privilege escalation, red teaming, TCC bypass, sandbox escape, SIP)
+
+- **macOS Auto Start**: `macos-hardening/macos-auto-start-locations.md`
+- **macOS Keychain**: `macos-hardening/macos-red-teaming/macos-keychain.md`
+- **Enrolling Devices in Other Organisations**: `macos-hardening/macos-red-teaming/macos-mdm/enrolling-devices-in-other-organisations.md`
+- **macOS Serial Number**: `macos-hardening/macos-red-teaming/macos-mdm/macos-serial-number.md`
+- **macOS IOKit**: `macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-iokit.md`
+- **macOS Kernel Extensions & Kernelcaches**: `macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-kernel-extensions.md`
+- **macOS Kernel Vulnerabilities**: `macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-kernel-vulnerabilities.md`
+- **macOS NVRAM**: `macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-nvram.md`
+- **macOS System Extensions**: `macos-hardening/macos-security-and-privilege-escalation/mac-os-architecture/macos-system-extensions.md`
+- **macOS AppleFS**: `macos-hardening/macos-security-and-privilege-escalation/macos-applefs.md`
+- **Introduction to ARM64v8**: `macos-hardening/macos-security-and-privilege-escalation/macos-apps-inspecting-debugging-and-fuzzing/arm64-basic-assembly.md`
+- **Introduction to x64**: `macos-hardening/macos-security-and-privilege-escalation/macos-apps-inspecting-debugging-and-fuzzing/introduction-to-x64.md`
+- **Objects in memory**: `macos-hardening/macos-security-and-privilege-escalation/macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md`
+- **macOS Objective-C**: `macos-hardening/macos-security-and-privilege-escalation/macos-basic-objective-c.md`
+- **macOS Bypassing Firewalls**: `macos-hardening/macos-security-and-privilege-escalation/macos-bypassing-firewalls.md`
+- **macOS Defensive Apps**: `macos-hardening/macos-security-and-privilege-escalation/macos-defensive-apps.md`
+- **macOS Dyld Hijacking & DYLD_INSERT_LIBRARIES**: `macos-hardening/macos-security-and-privilege-escalation/macos-dyld-hijacking-and-dyld_insert_libraries.md`
+- **macOS File Extension & URL scheme app handlers**: `macos-hardening/macos-security-and-privilege-escalation/macos-file-extension-apps.md`
+- **macOS Bundles**: `macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-bundles.md`
+- **macOS Installers Abuse**: `macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-installers-abuse.md`
+- **macOS Memory Dumping**: `macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md`
+- **macOS Sensitive Locations & Interesting Daemons**: `macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-sensitive-locations.md`
+- **macOS Universal binaries & Mach-O Format**: `macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md`
+- **macOS GCD - Grand Central Dispatch**: `macos-hardening/macos-security-and-privilege-escalation/macos-gcd-grand-central-dispatch.md`
+- **macOS Privilege Escalation**: `macos-hardening/macos-security-and-privilege-escalation/macos-privilege-escalation.md`
+- **macOS .Net Applications Injection**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-.net-applications-injection.md`
+- **macOS Automator, Preference Panes & NSServices Abuse**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-automator-preference-panes-nsservices.md`
+- **macOS Chromium Injection**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-chromium-injection.md`
+- **macOS Dirty NIB**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-dirty-nib.md`
+- **macOS Electron Applications Injection**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-electron-applications-injection.md`
+- **macOS Function Hooking**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-function-hooking.md`
+- **macOS MIG - Mach Interface Generator**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md`
+- **macOS Thread Injection via Task port**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ipc-inter-process-communication/macos-thread-injection-via-task-port.md`
+- **macOS XPC Authorization**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md`
+- **macOS PID Reuse**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-connecting-process-check/macos-pid-reuse.md`
+- **macOS xpc_connection_get_audit_token Attack**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-connecting-process-check/macos-xpc_connection_get_audit_token-attack.md`
+- **macOS Java Applications Injection**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-java-apps-injection.md`
+- **macOS Dyld Hijacking & DYLD_INSERT_LIBRARIES**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-library-injection/macos-dyld-hijacking-and-dyld_insert_libraries.md`
+- **macOS Dyld Process**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-library-injection/macos-dyld-process.md`
+- **macOS Perl Applications Injection**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-perl-applications-injection.md`
+- **macOS Python Applications Injection**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-python-applications-injection.md`
+- **macOS Quick Look Generators**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-quicklook-generators.md`
+- **macOS Ruby Applications Injection**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-ruby-applications-injection.md`
+- **macOS XPC Mach Services Abuse**: `macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-xpc-mach-services-abuse.md`
+- **macOS Network Services & Protocols**: `macos-hardening/macos-security-and-privilege-escalation/macos-protocols.md`
+- **macOS - AMFI - AppleMobileFileIntegrity**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-amfi-applemobilefileintegrity.md`
+- **macOS Authorizations DB & Authd**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-authorizations-db-and-authd.md`
+- **macOS Code Signing Weaknesses & Sandbox Escapes**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing-weaknesses-and-sandbox-escapes.md`
+- **macOS Code Signing**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-code-signing.md`
+- **macOS Dangerous Entitlements & TCC perms**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-dangerous-entitlements.md`
+- **macOS xattr-acls extra stuff**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-xattr-acls-extra-stuff.md`
+- **macOS Gatekeeper / Quarantine / XProtect**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-gatekeeper.md`
+- **macOS Input Monitoring, Screen Capture & Accessibility Abuse**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-input-monitoring-screen-capture-accessibility.md`
+- **macOS Launch/Environment Constraints & Trust Cache**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-launch-environment-constraints.md`
+- **macOS MACF**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-macf-mandatory-access-control-framework.md`
+- **macOS Default Sandbox Debug**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-default-sandbox-debug.md`
+- **macOS Office Sandbox Bypasses**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-sandbox-debug-and-bypass/macos-office-sandbox-bypasses.md`
+- **macOS Sealed System Volume & DataVault**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sealed-system-volume-and-datavault.md`
+- **macOS SIP**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sip.md`
+- **macOS Apple Events**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-apple-events.md`
+- **macOS Apple Scripts**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/macos-apple-scripts.md`
+- **macOS Credential & Data Theft via TCC Permissions**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-credential-and-data-theft.md`
+- **macOS TCC Payloads**: `macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-payloads.md`
+- **macOS Users & External Accounts**: `macos-hardening/macos-security-and-privilege-escalation/macos-users.md`
+- **macOS Useful Commands**: `macos-hardening/macos-useful-commands.md`
+
+### Mobile (Android app pentesting, iOS pentesting, Frida, Cordova, Xamarin, Flutter)
+
+- **Abusing Android Media Pipelines & Image Parsers**: `mobile-pentesting/android-app-pentesting/abusing-android-media-pipelines-image-parsers.md`
+- **Android Accessibility Service Abuse**: `mobile-pentesting/android-app-pentesting/accessibility-services-abuse.md`
+- **ADB Commands**: `mobile-pentesting/android-app-pentesting/adb-commands.md`
+- **Android Anti-Instrumentation & SSL Pinning Bypass (Frida/Objection)**: `mobile-pentesting/android-app-pentesting/android-anti-instrumentation-and-ssl-pinning-bypass.md`
+- **Android Application-Level Virtualization (App Cloning)**: `mobile-pentesting/android-app-pentesting/android-application-level-virtualization.md`
+- **Android Applications Basics**: `mobile-pentesting/android-app-pentesting/android-applications-basics.md`
+- **Android Enterprise Work Profile Required-App Replacement**: `mobile-pentesting/android-app-pentesting/android-enterprise-work-profile-bypass.md`
+- **Android HCE NFC/EMV Relay Attacks**: `mobile-pentesting/android-app-pentesting/android-hce-nfc-emv-relay-attacks.md`
+- **Android Task Hijacking**: `mobile-pentesting/android-app-pentesting/android-task-hijacking.md`
+- **APK decompilers**: `mobile-pentesting/android-app-pentesting/apk-decompilers.md`
+- **AVD - Android Virtual Device**: `mobile-pentesting/android-app-pentesting/avd-android-virtual-device.md`
+- **Bypass Biometric Authentication (Android)**: `mobile-pentesting/android-app-pentesting/bypass-biometric-authentication-android.md`
+- **Content Protocol in Android**: `mobile-pentesting/android-app-pentesting/content-protocol.md`
+- **Exploiting Content Providers**: `mobile-pentesting/android-app-pentesting/drozer-tutorial/exploiting-content-providers.md`
+- **Exploiting a debuggeable application**: `mobile-pentesting/android-app-pentesting/exploiting-a-debuggeable-applciation.md`
+- **Firmware-level Android Backdoor via libandroid_runtime Zygote Injection**: `mobile-pentesting/android-app-pentesting/firmware-level-zygote-backdoor-libandroid_runtime.md`
+- **Flutter**: `mobile-pentesting/android-app-pentesting/flutter.md`
+- **Frida Tutorial 1**: `mobile-pentesting/android-app-pentesting/frida-tutorial/frida-tutorial-1.md`
+- **Frida Tutorial 2**: `mobile-pentesting/android-app-pentesting/frida-tutorial/frida-tutorial-2.md`
+- **Objection Tutorial**: `mobile-pentesting/android-app-pentesting/frida-tutorial/objection-tutorial.md`
+- **Frida Tutorial 3**: `mobile-pentesting/android-app-pentesting/frida-tutorial/owaspuncrackable-1.md`
+- **Google CTF 2018 - Shall We Play a Game?**: `mobile-pentesting/android-app-pentesting/google-ctf-2018-shall-we-play-a-game.md`
+- **Android In-Memory Native Code Execution via JNI (shellcode)**: `mobile-pentesting/android-app-pentesting/in-memory-jni-shellcode-execution.md`
+- **Android IME / InputMethodService Abuse (Malicious Keyboards)**: `mobile-pentesting/android-app-pentesting/inputmethodservice-ime-abuse.md`
+- **Insecure In-App Update Mechanisms – Remote Code Execution via Malicious Plugins**: `mobile-pentesting/android-app-pentesting/insecure-in-app-update-rce.md`
+- **Install Burp Certificate**: `mobile-pentesting/android-app-pentesting/install-burp-certificate.md`
+- **Intent Injection**: `mobile-pentesting/android-app-pentesting/intent-injection.md`
+- **Make APK accept CA certificate**: `mobile-pentesting/android-app-pentesting/make-apk-accept-ca-certificate.md`
+- **Manual De-obfuscation Techniques**: `mobile-pentesting/android-app-pentesting/manual-deobfuscation.md`
+- **Play Integrity Attestation Bypass (SafetyNet Replacement)**: `mobile-pentesting/android-app-pentesting/play-integrity-attestation-bypass.md`
+- **React Native Application Analysis**: `mobile-pentesting/android-app-pentesting/react-native-application.md`
+- **Reversing Native Libraries**: `mobile-pentesting/android-app-pentesting/reversing-native-libraries.md`
+- **Shizuku Privileged API**: `mobile-pentesting/android-app-pentesting/shizuku-privileged-api.md`
+- **Smali - Decompiling/[Modifying]/Compiling**: `mobile-pentesting/android-app-pentesting/smali-changes.md`
+- **Spoofing Your Location in Google Play Store**: `mobile-pentesting/android-app-pentesting/spoofing-your-location-in-play-store.md`
+- **Tapjacking**: `mobile-pentesting/android-app-pentesting/tapjacking.md`
+- **Webview Attacks**: `mobile-pentesting/android-app-pentesting/webview-attacks.md`
+- **Android APK Checklist**: `mobile-pentesting/android-checklist.md`
+- **Cordova Apps**: `mobile-pentesting/cordova-apps.md`
+- **Air Keyboard Remote Input Injection (Unauthenticated TCP / WebSocket Listener)**: `mobile-pentesting/ios-pentesting/air-keyboard-remote-input-injection.md`
+- **iOS Basic Testing Operations**: `mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md`
+- **iOS Burp Suite Configuration**: `mobile-pentesting/ios-pentesting/burp-configuration-for-ios.md`
+- **Extracting Entitlements from Compiled Application**: `mobile-pentesting/ios-pentesting/extracting-entitlements-from-compiled-application.md`
+- **iOS Frida Configuration**: `mobile-pentesting/ios-pentesting/frida-configuration-in-ios.md`
+- **iOS App Extensions**: `mobile-pentesting/ios-pentesting/ios-app-extensions.md`
+- **iOS Basics**: `mobile-pentesting/ios-pentesting/ios-basics.md`
+- **iOS Custom URI Handlers / Deeplinks / Custom Schemes**: `mobile-pentesting/ios-pentesting/ios-custom-uri-handlers-deeplinks-custom-schemes.md`
+- **iOS Hooking with Objection**: `mobile-pentesting/ios-pentesting/ios-hooking-with-objection.md`
+- **iOS Pentesting without Jailbreak**: `mobile-pentesting/ios-pentesting/ios-pentesting-without-jailbreak.md`
+- **WebView Protocol Handlers**: `mobile-pentesting/ios-pentesting/ios-protocol-handlers.md`
+- **iOS Serialisation and Encoding**: `mobile-pentesting/ios-pentesting/ios-serialisation-and-encoding.md`
+- **iOS Testing Environment**: `mobile-pentesting/ios-pentesting/ios-testing-environment.md`
+- **iOS UIActivity Sharing**: `mobile-pentesting/ios-pentesting/ios-uiactivity-sharing.md`
+- **iOS Pasteboard**: `mobile-pentesting/ios-pentesting/ios-uipasteboard.md`
+- **iOS Universal Links**: `mobile-pentesting/ios-pentesting/ios-universal-links.md`
+- **iOS WebViews**: `mobile-pentesting/ios-pentesting/ios-webviews.md`
+- **itunesstored & bookassetd Sandbox Escape**: `mobile-pentesting/ios-pentesting/itunesstored-bookassetd-sandbox-escape.md`
+- **Zero-click Messaging → Image Parser Chains**: `mobile-pentesting/ios-pentesting/zero-click-messaging-image-parser-chains.md`
+- **iOS Pentesting Checklist**: `mobile-pentesting/ios-pentesting-checklist.md`
+- **Xamarin Apps**: `mobile-pentesting/xamarin-apps.md`
+
+### Network Services (FTP, SMB, SMTP, SNMP, Redis, MySQL, PostgreSQL, LDAP, Kerberos, MSSQL, RDP, etc.)
+
+- **10000/tcp - Network Data Management Protocol (NDMP)**: `network-services-pentesting/10000-network-data-management-protocol-ndmp.md`
+- **1026 - Pentesting Rusersd**: `network-services-pentesting/1026-pentesting-rusersd.md`
+- **1080 - Pentesting Socks**: `network-services-pentesting/1080-pentesting-socks.md`
+- **1098/1099/1050 - Pentesting Java RMI - RMI-IIOP**: `network-services-pentesting/1099-pentesting-java-rmi.md`
+- **Memcache Commands**: `network-services-pentesting/11211-memcache/memcache-commands.md`
+- **113 - Pentesting Ident**: `network-services-pentesting/113-pentesting-ident.md`
+- **135, 593 - Pentesting MSRPC**: `network-services-pentesting/135-pentesting-msrpc.md`
+- **137,138,139 - Pentesting NetBios**: `network-services-pentesting/137-138-139-pentesting-netbios.md`
+- **1414 - Pentesting IBM MQ**: `network-services-pentesting/1414-pentesting-ibmmq.md`
+- **1521,1522-1529 - Pentesting Oracle TNS Listener**: `network-services-pentesting/1521-1522-1529-pentesting-oracle-listener.md`
+- **15672 - Pentesting RabbitMQ Management**: `network-services-pentesting/15672-pentesting-rabbitmq-management.md`
+- **1723 - Pentesting PPTP**: `network-services-pentesting/1723-pentesting-pptp.md`
+- **1883 - Pentesting MQTT (Mosquitto)**: `network-services-pentesting/1883-pentesting-mqtt-mosquitto.md`
+- **2375, 2376 Pentesting Docker**: `network-services-pentesting/2375-pentesting-docker.md`
+- **24007-24008-24009-49152 - Pentesting GlusterFS**: `network-services-pentesting/24007-24008-24009-49152-pentesting-glusterfs.md`
+- **27017,27018 - Pentesting MongoDB**: `network-services-pentesting/27017-27018-mongodb.md`
+- **3128/tcp - Pentesting Squid**: `network-services-pentesting/3128-pentesting-squid.md`
+- **32100/UDP - Pentesting PPPP (CS2) P2P Cameras**: `network-services-pentesting/32100-udp-pentesting-pppp-cs2-p2p-cameras.md`
+- **3260 - Pentesting ISCSI**: `network-services-pentesting/3260-pentesting-iscsi.md`
+- **# 3299/tcp - Pentesting SAProuter**: `network-services-pentesting/3299-pentesting-saprouter.md`
+- **3632 - Pentesting Distcc**: `network-services-pentesting/3632-pentesting-distcc.md`
+- **3690/tcp - Pentesting Subversion (SVN) Server**: `network-services-pentesting/3690-pentesting-subversion-svn-server.md`
+- **3702/UDP - Pentesting WS-Discovery**: `network-services-pentesting/3702-udp-pentesting-ws-discovery.md`
+- **4222 - Pentesting NATS / JetStream**: `network-services-pentesting/4222-pentesting-nats.md`
+- **43 - Pentesting WHOIS**: `network-services-pentesting/43-pentesting-whois.md`
+- **4369 Pentesting Erlang Port Mapper Daemon (epmd)**: `network-services-pentesting/4369-pentesting-erlang-port-mapper-daemon-epmd.md`
+- **44134 Tiller / Helm**: `network-services-pentesting/44134-pentesting-tiller-helm.md`
+- **44818 Pentesting EtherNet/IP**: `network-services-pentesting/44818-ethernetip.md`
+- **47808/udp - BACnet**: `network-services-pentesting/47808-udp-bacnet.md`
+- **4786 - Cisco Smart Install**: `network-services-pentesting/4786-cisco-smart-install.md`
+- **4840 - Pentesting OPC UA**: `network-services-pentesting/4840-pentesting-opc-ua.md`
+- **49 - Pentesting TACACS+**: `network-services-pentesting/49-pentesting-tacacs+.md`
+- **5000 - Pentesting Docker Registry**: `network-services-pentesting/5000-pentesting-docker-registry.md`
+- **50030-50060-50070-50075-50090 - Pentesting Hadoop**: `network-services-pentesting/50030-50060-50070-50075-50090-pentesting-hadoop.md`
+- **512 - Pentesting Rexec**: `network-services-pentesting/512-pentesting-rexec.md`
+- **515 Pentesting Line Printer Daemon (LPD)**: `network-services-pentesting/515-pentesting-line-printer-daemon-lpd.md`
+- **5353/UDP Multicast DNS (mDNS) and DNS-SD**: `network-services-pentesting/5353-udp-multicast-dns-mdns.md`
+- **5439 - Pentesting Redshift**: `network-services-pentesting/5439-pentesting-redshift.md`
+- **554,8554 - Pentesting RTSP**: `network-services-pentesting/554-8554-pentesting-rtsp.md`
+- **5555 - Android Debug Bridge**: `network-services-pentesting/5555-android-debug-bridge.md`
+- **5601/tcp - Pentesting Kibana**: `network-services-pentesting/5601-pentesting-kibana.md`
+- **5671,5672 - Pentesting AMQP**: `network-services-pentesting/5671-5672-pentesting-amqp.md`
+- **548 - Pentesting Apple Filing Protocol (AFP)**: `network-services-pentesting/584-pentesting-afp.md`
+- **5984,6984 - Pentesting CouchDB**: `network-services-pentesting/5984-pentesting-couchdb.md`
+- **5985,5986 - Pentesting OMI**: `network-services-pentesting/5985-5986-pentesting-omi.md`
+- **5985,5986 - Pentesting WinRM**: `network-services-pentesting/5985-5986-pentesting-winrm.md`
+- **6000 - Pentesting X11**: `network-services-pentesting/6000-pentesting-x11.md`
+- **623/UDP/TCP - IPMI**: `network-services-pentesting/623-udp-ipmi.md`
+- **6379 - Pentesting Redis**: `network-services-pentesting/6379-pentesting-redis.md`
+- **69 - UDP TFTP**: `network-services-pentesting/69-udp-tftp.md`
+- **7/tcp/udp - Pentesting Echo Service**: `network-services-pentesting/7-tcp-udp-pentesting-echo.md`
+- **700 - Pentesting EPP**: `network-services-pentesting/700-pentesting-epp.md`
+- **8009 - Pentesting Apache JServ Protocol (AJP)**: `network-services-pentesting/8009-pentesting-apache-jserv-protocol-ajp.md`
+- **8086 - Pentesting InfluxDB**: `network-services-pentesting/8086-pentesting-influxdb.md`
+- **8089 - Pentesting Splunkd**: `network-services-pentesting/8089-splunkd.md`
+- **8333,18333,38333,18444 - Pentesting Bitcoin**: `network-services-pentesting/8333-18333-38333-18444-pentesting-bitcoin.md`
+- **873 - Pentesting Rsync**: `network-services-pentesting/873-pentesting-rsync.md`
+- **9000 Pentesting FastCGI**: `network-services-pentesting/9000-pentesting-fastcgi.md`
+- **9001 - Pentesting HSQLDB**: `network-services-pentesting/9001-pentesting-hsqldb.md`
+- **9100/tcp - PJL (Printer Job Language)**: `network-services-pentesting/9100-pjl.md`
+- **9200 - Pentesting Elasticsearch**: `network-services-pentesting/9200-pentesting-elasticsearch.md`
+- **9042/9160 - Pentesting Cassandra**: `network-services-pentesting/cassandra.md`
+- **500/udp - Pentesting IPsec/IKE VPN**: `network-services-pentesting/ipsec-ike-vpn-pentesting.md`
+- **2049 - Pentesting NFS Service**: `network-services-pentesting/nfs-service-pentesting.md`
+- **# 264/tcp - Pentesting Check Point Firewall**: `network-services-pentesting/pentesting-264-check-point-firewall-1.md`
+- **Internet Printing Protocol**: `network-services-pentesting/pentesting-631-internet-printing-protocol-ipp.md`
+- **# 2301/tcp - Pentesting Compaq/HP Insight Manager**: `network-services-pentesting/pentesting-compaq-hp-insight-manager.md`
+- **53 - Pentesting DNS**: `network-services-pentesting/pentesting-dns.md`
+- **79 - Pentesting Finger**: `network-services-pentesting/pentesting-finger.md`
+- **FTP Bounce attack - Scan**: `network-services-pentesting/pentesting-ftp/ftp-bounce-attack.md`
+- **FTP Bounce Download 2 of FTP File**: `network-services-pentesting/pentesting-ftp/ftp-bounce-download-2oftp-file.md`
+- **143,993 - Pentesting IMAP**: `network-services-pentesting/pentesting-imap.md`
+- **194,6667,6660-7000 - Pentesting IRC**: `network-services-pentesting/pentesting-irc.md`
+- **Pentesting JDWP - Java Debug Wire Protocol**: `network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md`
+- **Harvesting Tickets from Linux**: `network-services-pentesting/pentesting-kerberos-88/harvesting-tickets-from-linux.md`
+- **Harvesting tickets from Windows**: `network-services-pentesting/pentesting-kerberos-88/harvesting-tickets-from-windows.md`
+- **389, 636, 3268, 3269 - Pentesting LDAP**: `network-services-pentesting/pentesting-ldap.md`
+- **# 502/tcp - Pentesting Modbus Protocol**: `network-services-pentesting/pentesting-modbus.md`
+- **Types of MSSQL Users**: `network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md`
+- **3306 - Pentesting Mysql**: `network-services-pentesting/pentesting-mysql.md`
+- **123/udp - Pentesting NTP**: `network-services-pentesting/pentesting-ntp.md`
+- **110,995 - Pentesting POP**: `network-services-pentesting/pentesting-pop.md`
+- **5432,5433 - Pentesting Postgresql**: `network-services-pentesting/pentesting-postgresql.md`
+- **3389 - Pentesting RDP**: `network-services-pentesting/pentesting-rdp.md`
+- **Pentesting Remote GdbServer**: `network-services-pentesting/pentesting-remote-gdbserver.md`
+- **513 - Pentesting Rlogin**: `network-services-pentesting/pentesting-rlogin.md`
+- **111/TCP/UDP - Pentesting Portmapper**: `network-services-pentesting/pentesting-rpcbind.md`
+- **514 - Pentesting Rsh**: `network-services-pentesting/pentesting-rsh.md`
+- **Pentesting SAP**: `network-services-pentesting/pentesting-sap.md`
+- **ksmbd Attack Surface & SMB2/SMB3 Protocol Fuzzing (syzkaller)**: `network-services-pentesting/pentesting-smb/ksmbd-attack-surface-and-fuzzing-syzkaller.md`
+- **rpcclient enumeration**: `network-services-pentesting/pentesting-smb/rpcclient-enumeration.md`
+- **SMTP - Commands**: `network-services-pentesting/pentesting-smtp/smtp-commands.md`
+- **SMTP Smuggling**: `network-services-pentesting/pentesting-smtp/smtp-smuggling.md`
+- **Cisco SNMP**: `network-services-pentesting/pentesting-snmp/cisco-snmp.md`
+- **SNMP RCE**: `network-services-pentesting/pentesting-snmp/snmp-rce.md`
+- **22 - Pentesting SSH/SFTP**: `network-services-pentesting/pentesting-ssh.md`
+- **23 - Pentesting Telnet**: `network-services-pentesting/pentesting-telnet.md`
+- **5800,5801,5900,5901 - Pentesting VNC**: `network-services-pentesting/pentesting-vnc.md`
+- **SIP (Session Initiation Protocol)**: `network-services-pentesting/pentesting-voip/basic-voip-protocols/sip-session-initiation-protocol.md`
+- **403 & 401 Bypasses**: `network-services-pentesting/pentesting-web/403-and-401-bypasses.md`
+- **AEM (Adobe Experience Manager) Pentesting**: `network-services-pentesting/pentesting-web/aem-adobe-experience-cloud.md`
+- **Angular**: `network-services-pentesting/pentesting-web/angular.md`
+- **Apache**: `network-services-pentesting/pentesting-web/apache.md`
+- **Artifactory Hacking Guide**: `network-services-pentesting/pentesting-web/artifactory-hacking-guide.md`
+- **Bolt CMS**: `network-services-pentesting/pentesting-web/bolt-cms.md`
+- **Firebase Database**: `network-services-pentesting/pentesting-web/buckets/firebase-database.md`
+- **CGI Pentesting**: `network-services-pentesting/pentesting-web/cgi.md`
+- **Source code Review / SAST Tools**: `network-services-pentesting/pentesting-web/code-review-tools.md`
+- **Custom UDP RPC Enumeration & File-Transfer Abuse**: `network-services-pentesting/pentesting-web/custom-protocols.md`
+- **Django**: `network-services-pentesting/pentesting-web/django.md`
+- **.NET SOAP/WSDL Client Proxy Abuse**: `network-services-pentesting/pentesting-web/dotnet-soap-wsdl-client-exploitation.md`
+- **DotNetNuke (DNN)**: `network-services-pentesting/pentesting-web/dotnetnuke-dnn.md`
+- **Drupal RCE**: `network-services-pentesting/pentesting-web/drupal/drupal-rce.md`
+- **Electron contextIsolation RCE via Electron internal code**: `network-services-pentesting/pentesting-web/electron-desktop-apps/electron-contextisolation-rce-via-electron-internal-code.md`
+- **Electron contextIsolation RCE via IPC**: `network-services-pentesting/pentesting-web/electron-desktop-apps/electron-contextisolation-rce-via-ipc.md`
+- **Electron contextIsolation RCE via preload code**: `network-services-pentesting/pentesting-web/electron-desktop-apps/electron-contextisolation-rce-via-preload-code.md`
+- **Flask**: `network-services-pentesting/pentesting-web/flask.md`
+- **Fortinet FortiWeb — Auth bypass via API-prefix traversal and CGIINFO impersonation**: `network-services-pentesting/pentesting-web/fortinet-fortiweb.md`
+- **Git**: `network-services-pentesting/pentesting-web/git.md`
+- **GoLang HTTP CONNECT Method**: `network-services-pentesting/pentesting-web/golang.md`
+- **Grafana**: `network-services-pentesting/pentesting-web/grafana.md`
+- **GraphQL**: `network-services-pentesting/pentesting-web/graphql.md`
+- **H2 - Java SQL database**: `network-services-pentesting/pentesting-web/h2-java-sql-database.md`
+- **IIS - Internet Information Services**: `network-services-pentesting/pentesting-web/iis-internet-information-services.md`
+- **ImageMagick Security**: `network-services-pentesting/pentesting-web/imagemagick-security.md`
+- **ISPConfig**: `network-services-pentesting/pentesting-web/ispconfig.md`
+- **JBOSS**: `network-services-pentesting/pentesting-web/jboss.md`
+- **Jira & Confluence**: `network-services-pentesting/pentesting-web/jira.md`
+- **Joomla**: `network-services-pentesting/pentesting-web/joomla.md`
+- **JSP**: `network-services-pentesting/pentesting-web/jsp.md`
+- **Laravel**: `network-services-pentesting/pentesting-web/laravel.md`
+- **Microsoft SharePoint – Pentesting & Exploitation**: `network-services-pentesting/pentesting-web/microsoft-sharepoint.md`
+- **Moodle**: `network-services-pentesting/pentesting-web/moodle.md`
+- **NextJS**: `network-services-pentesting/pentesting-web/nextjs.md`
+- **Nginx**: `network-services-pentesting/pentesting-web/nginx.md`
+- **NodeJS Express**: `network-services-pentesting/pentesting-web/nodejs-express.md`
+- **PrestaShop**: `network-services-pentesting/pentesting-web/perl-tricks.md`
+- **PHP - RCE abusing object creation: new $_GET"a"**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-rce-abusing-object-creation-new-usd_get-a-usd_get-b.md`
+- **PHP SSRF**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-ssrf.md`
+- **Disable Functions Bypass - dl Function**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-dl-function.md`
+- **Imagick <= 3.3.0  ‑ PHP >= 5.4  *disable_functions* Bypass**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-imagick-less-than-3.3.0-php-greater-than-5.4-exploit.md`
+- **mod_cgi**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.md`
+- **PHP 4 &gt;= 4.2.0, PHP 5 pcntl_exec**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-4-greater-than-4.2.0-php-5-pcntl_exec.md`
+- **PHP 5.2 - FOpen Exploit**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-5.2-fopen-exploit.md`
+- **PHP 5.2.3 - Win32std ext Protections Bypass**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-5.2.3-win32std-ext-protections-bypass.md`
+- **PHP 5.2.4 and 5.2.5 PHP cURL**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-5.2.4-and-5.2.5-php-curl.md`
+- **disable_functions bypass - PHP 7.0-7.4 (\*nix only)**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-7.0-7.4-nix-only.md`
+- **disable_functions bypass - php-fpm/FastCGI**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-fpm-fastcgi.md`
+- **PHP &lt;= 5.2.9 on windows**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-less-than-5.2.9-on-windows.md`
+- **PHP Perl Extension Safe_mode Bypass Exploit**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-perl-extension-safe_mode-bypass-exploit.md`
+- **PHP safe_mode bypass via proc_open and custom environment Exploit**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-safe_mode-bypass-via-proc_open-and-custom-environment-exploit.md`
+- **via mem**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-via-mem.md`
+- **PHP 5.2.4 ionCube extension Exploit**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-php-5.2.4-ioncube-extension-exploit.md`
+- **PHP 5.x Shellshock Exploit**: `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-php-5.x-shellshock-exploit.md`
+- **PrestaShop**: `network-services-pentesting/pentesting-web/prestashop.md`
+- **WebDav**: `network-services-pentesting/pentesting-web/put-method-webdav.md`
+- **Python**: `network-services-pentesting/pentesting-web/python.md`
+- **Rocket Chat**: `network-services-pentesting/pentesting-web/rocket-chat.md`
+- **Roundcube**: `network-services-pentesting/pentesting-web/roundcube.md`
+- **Ruby Tricks**: `network-services-pentesting/pentesting-web/ruby-tricks.md`
+- **Special HTTP headers**: `network-services-pentesting/pentesting-web/special-http-headers.md`
+- **Spring Actuators**: `network-services-pentesting/pentesting-web/spring-actuators.md`
+- **Symfony**: `network-services-pentesting/pentesting-web/symphony.md`
+- **Telerik UI for ASP.NET AJAX – Unsafe Reflection via WebResource.axd (type=iec)**: `network-services-pentesting/pentesting-web/telerik-ui-aspnet-ajax-unsafe-reflection-webresource-axd.md`
+- **Uncovering CloudFlare**: `network-services-pentesting/pentesting-web/uncovering-cloudflare.md`
+- **VMware ESX / vCenter Pentesting**: `network-services-pentesting/pentesting-web/vmware-esx-vcenter....md`
+- **Vue.js**: `network-services-pentesting/pentesting-web/vuejs.md`
+- **Web API Pentesting**: `network-services-pentesting/pentesting-web/web-api-pentesting.md`
+- **Werkzeug / Flask Debug**: `network-services-pentesting/pentesting-web/werkzeug.md`
+- **Wordpress**: `network-services-pentesting/pentesting-web/wordpress.md`
+- **WSGI Post-Exploitation Tricks**: `network-services-pentesting/pentesting-web/wsgi.md`
+- **Zabbix Security**: `network-services-pentesting/pentesting-web/zabbix.md`
+
+### Web Pentesting (XSS, SQLi, SSRF, SSTI, file upload, deserialization, CSP bypass, JWT, CSRF, clickjacking, cache poisoning, etc.)
+
+- **2FA/MFA/OTP Bypass**: `pentesting-web/2fa-bypass.md`
+- **hop-by-hop headers**: `pentesting-web/abusing-hop-by-hop-headers.md`
+- **Account Takeover**: `pentesting-web/account-takeover.md`
+- **BrowExt - ClickJacking**: `pentesting-web/browser-extension-pentesting-methodology/browext-clickjacking.md`
+- **BrowExt - permissions & host_permissions**: `pentesting-web/browser-extension-pentesting-methodology/browext-permissions-and-host_permissions.md`
+- **BrowExt - XSS Example**: `pentesting-web/browser-extension-pentesting-methodology/browext-xss-example.md`
+- **Forced Extension Load & Preferences MAC Forgery (Windows)**: `pentesting-web/browser-extension-pentesting-methodology/forced-extension-load-preferences-mac-forgery-windows.md`
+- **Bypass Payment Process**: `pentesting-web/bypass-payment-process.md`
+- **Cache Poisoning to DoS**: `pentesting-web/cache-deception/cache-poisoning-to-dos.md`
+- **Cache Poisoning via URL discrepancies**: `pentesting-web/cache-deception/cache-poisoning-via-url-discrepancies.md`
+- **Captcha Bypass**: `pentesting-web/captcha-bypass.md`
+- **Clickjacking**: `pentesting-web/clickjacking.md`
+- **Client Side Path Traversal**: `pentesting-web/client-side-path-traversal.md`
+- **Client Side Template Injection (CSTI)**: `pentesting-web/client-side-template-injection-csti.md`
+- **Command Injection**: `pentesting-web/command-injection.md`
+- **CSP Bypass via Self + Unsafe Inline with Iframes**: `pentesting-web/content-security-policy-csp-bypass/csp-bypass-self-+-unsafe-inline-with-iframes.md`
+- **CORS - Misconfigurations & Bypass**: `pentesting-web/cors-bypass.md`
+- **CRLF (%0D%0A) Injection**: `pentesting-web/crlf-0d-0a.md`
+- **CSRF (Cross Site Request Forgery)**: `pentesting-web/csrf-cross-site-request-forgery.md`
+- **SS-Leaks**: `pentesting-web/dangling-markup-html-scriptless-injection/ss-leaks.md`
+- **DApps - Decentralized Applications**: `pentesting-web/dapps-DecentralizedApplications.md`
+- **Dependency Confusion**: `pentesting-web/dependency-confusion.md`
+- **Basic .Net deserialization (ObjectDataProvider gadget, ExpandedWrapper, and Json.Net)**: `pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md`
+- **Basic Java Deserialization with ObjectInputStream readObject**: `pentesting-web/deserialization/basic-java-deserialization-objectinputstream-readobject.md`
+- **Exploiting __VIEWSTATE Knowing the Secret**: `pentesting-web/deserialization/exploiting-__viewstate-knowing-the-secret.md`
+- **Exploiting \_\_VIEWSTATE without knowing the secrets**: `pentesting-web/deserialization/exploiting-__viewstate-parameter.md`
+- **Java DNS Deserialization, GadgetProbe and Java Deserialization Scanner**: `pentesting-web/deserialization/java-dns-deserialization-and-gadgetprobe.md`
+- **Java JSF ViewState Deserialization**: `pentesting-web/deserialization/java-jsf-viewstate-.faces-deserialization.md`
+- **Java SignedObject-gated Deserialization and Pre-auth Reachability via Error Paths**: `pentesting-web/deserialization/java-signedobject-gated-deserialization.md`
+- **CommonsCollection1 Payload - Java Transformers to Rutime exec() and Thread Sleep**: `pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md`
+- **JNDI - Java Naming and Directory Interface & Log4Shell**: `pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md`
+- **Laravel Livewire Hydration & Synthesizer Abuse**: `pentesting-web/deserialization/livewire-hydration-synthesizer-abuse.md`
+- **Client Side Prototype Pollution**: `pentesting-web/deserialization/nodejs-proto-prototype-pollution/client-side-prototype-pollution.md`
+- **Express Prototype Pollution Gadgets**: `pentesting-web/deserialization/nodejs-proto-prototype-pollution/express-prototype-pollution-gadgets.md`
+- **Prototype Pollution to RCE**: `pentesting-web/deserialization/nodejs-proto-prototype-pollution/prototype-pollution-to-rce.md`
+- **PHP - Deserialization + Autoload Classes**: `pentesting-web/deserialization/php-deserialization-+-autoload-classes.md`
+- **Python Yaml Deserialization**: `pentesting-web/deserialization/python-yaml-deserialization.md`
+- **Ruby _json pollution**: `pentesting-web/deserialization/ruby-_json-pollution.md`
+- **Ruby Class Pollution**: `pentesting-web/deserialization/ruby-class-pollution.md`
+- **Domain/Subdomain takeover**: `pentesting-web/domain-subdomain-takeover.md`
+- **Email Injections**: `pentesting-web/email-injections.md`
+- **LFI2RCE Via compress.zlib + PHP_STREAM_PREFER_STUDIO + Path Disclosure**: `pentesting-web/file-inclusion/lfi2rce-via-compress.zlib-+-php_stream_prefer_studio-+-path-disclosure.md`
+- **LFI2RCE via Eternal waiting**: `pentesting-web/file-inclusion/lfi2rce-via-eternal-waiting.md`
+- **LFI2RCE via Nginx temp files**: `pentesting-web/file-inclusion/lfi2rce-via-nginx-temp-files.md`
+- **LFI2RCE via PHP Filters**: `pentesting-web/file-inclusion/lfi2rce-via-php-filters.md`
+- **LFI to RCE via PHPInfo**: `pentesting-web/file-inclusion/lfi2rce-via-phpinfo.md`
+- **LFI2RCE via Segmentation Fault**: `pentesting-web/file-inclusion/lfi2rce-via-segmentation-fault.md`
+- **LFI to RCE via Temporary File Uploads**: `pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md`
+- **phar:// deserialization**: `pentesting-web/file-inclusion/phar-deserialization.md`
+- **LFI2RCE via PHP_SESSION_UPLOAD_PROGRESS**: `pentesting-web/file-inclusion/via-php_session_upload_progress.md`
+- **PDF Upload - XXE and CORS bypass**: `pentesting-web/file-upload/pdf-upload-xxe-and-cors-bypass.md`
+- **Formula/CSV/Doc/LaTeX/GhostScript Injection**: `pentesting-web/formula-csv-doc-latex-ghostscript-injection.md`
+- **Pentesting gRPC-Web**: `pentesting-web/grpc-web-pentest.md`
+- **Upgrade Header Smuggling**: `pentesting-web/h2c-smuggling.md`
+- **JWT Vulnerabilities (Json Web Tokens)**: `pentesting-web/hacking-jwt-json-web-tokens.md`
+- **Cookie Bomb**: `pentesting-web/hacking-with-cookies/cookie-bomb.md`
+- **Cookie Jar Overflow**: `pentesting-web/hacking-with-cookies/cookie-jar-overflow.md`
+- **Cookie Tossing**: `pentesting-web/hacking-with-cookies/cookie-tossing.md`
+- **HTTP Connection Contamination**: `pentesting-web/http-connection-contamination.md`
+- **HTTP Connection Request Smuggling**: `pentesting-web/http-connection-request-smuggling.md`
+- **Browser HTTP Request Smuggling**: `pentesting-web/http-request-smuggling/browser-http-request-smuggling.md`
+- **Request Smuggling in HTTP/2 Downgrades**: `pentesting-web/http-request-smuggling/request-smuggling-in-http-2-downgrades.md`
+- **HTTP Response Smuggling / Desync**: `pentesting-web/http-response-smuggling-desync.md`
+- **IDOR (Insecure Direct Object Reference)**: `pentesting-web/idor.md`
+- **Iframe Traps**: `pentesting-web/iframe-traps.md`
+- **JSON, XML & Yaml Hacking & Issues**: `pentesting-web/json-xml-yaml-hacking.md`
+- **LDAP Injection**: `pentesting-web/ldap-injection.md`
+- **SQL Login Bypass Payloads**: `pentesting-web/login-bypass/sql-login-bypass.md`
+- **Mass Assignment (CWE-915) – Privilege Escalation via Unsafe Model Binding**: `pentesting-web/mass-assignment-cwe-915.md`
+- **NoSQL injection**: `pentesting-web/nosql-injection.md`
+- **OAuth to Account takeover**: `pentesting-web/oauth-to-account-takeover.md`
+- **Open Redirect**: `pentesting-web/open-redirect.md`
+- **ORM Injection**: `pentesting-web/orm-injection.md`
+- **Parameter Pollution | JSON Injection**: `pentesting-web/parameter-pollution.md`
+- **Phone Number Injections**: `pentesting-web/phone-number-injections.md`
+- **Web Vulns List**: `pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md`
+- **Blocking main page to steal postmessage**: `pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md`
+- **Bypassing SOP with Iframes - 1**: `pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-1.md`
+- **Bypassing SOP with Iframes - 2**: `pentesting-web/postmessage-vulnerabilities/bypassing-sop-with-iframes-2.md`
+- **Steal postmessage modifying iframe location**: `pentesting-web/postmessage-vulnerabilities/steal-postmessage-modifying-iframe-location.md`
+- **Proxy / WAF Protections Bypass**: `pentesting-web/proxy-waf-protections-bypass.md`
+- **Race Condition**: `pentesting-web/race-condition.md`
+- **Rate Limit Bypass**: `pentesting-web/rate-limit-bypass.md`
+- **Registration & Takeover Vulnerabilities**: `pentesting-web/registration-vulnerabilities.md`
+- **Regular expression Denial of Service - ReDoS**: `pentesting-web/regular-expression-denial-of-service-redos.md`
+- **Reset/Forgotten Password Bypass**: `pentesting-web/reset-password.md`
+- **Reverse Tab Nabbing**: `pentesting-web/reverse-tab-nabbing.md`
+- **RSQL Injection**: `pentesting-web/rsql-injection.md`
+- **SAML Basics**: `pentesting-web/saml-attacks/saml-basics.md`
+- **Server Side Inclusion/Edge Side Inclusion Injection**: `pentesting-web/server-side-inclusion-edge-side-inclusion-injection.md`
+- **SOAP/JAX-WS ThreadLocal Authentication Bypass**: `pentesting-web/soap-jax-ws-threadlocal-auth-bypass.md`
+- **Cypher Injection (neo4j)**: `pentesting-web/sql-injection/cypher-injection-neo4j.md`
+- **MS Access SQL Injection**: `pentesting-web/sql-injection/ms-access-sql-injection.md`
+- **MSSQL Injection**: `pentesting-web/sql-injection/mssql-injection.md`
+- **MySQL File priv to SSRF/RCE**: `pentesting-web/sql-injection/mysql-injection/mysql-ssrf.md`
+- **Oracle injection**: `pentesting-web/sql-injection/oracle-injection.md`
+- **Big Binary Files Upload in PostgreSQL**: `pentesting-web/sql-injection/postgresql-injection/big-binary-files-upload-postgresql.md`
+- **dblink/lo_import data exfiltration**: `pentesting-web/sql-injection/postgresql-injection/dblink-lo_import-data-exfiltration.md`
+- **Network - Privesc, Port Scanner and NTLM chanllenge response disclosure**: `pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md`
+- **PL/pgSQL Password Bruteforce**: `pentesting-web/sql-injection/postgresql-injection/pl-pgsql-password-bruteforce.md`
+- **RCE with PostgreSQL Extensions**: `pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-extensions.md`
+- **RCE with PostgreSQL Languages**: `pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md`
+- **Second Order Injection with SQLMap**: `pentesting-web/sql-injection/sqlmap/second-order-injection-sqlmap.md`
+- **SQLMap**: `pentesting-web/sql-injection/sqlmap.md`
+- **Cloud SSRF**: `pentesting-web/ssrf-server-side-request-forgery/cloud-ssrf.md`
+- **SSRF Vulnerable Platforms**: `pentesting-web/ssrf-server-side-request-forgery/ssrf-vulnerable-platforms.md`
+- **URL Format Bypass**: `pentesting-web/ssrf-server-side-request-forgery/url-format-bypass.md`
+- **EL - Expression Language**: `pentesting-web/ssti-server-side-template-injection/el-expression-language.md`
+- **Jinja2 SSTI**: `pentesting-web/ssti-server-side-template-injection/jinja2-ssti.md`
+- **Timing Attacks**: `pentesting-web/timing-attacks.md`
+- **Unicode Normalization**: `pentesting-web/unicode-injection/unicode-normalization.md`
+- **UUID Insecurities**: `pentesting-web/uuid-insecurities.md`
+- **Web Tool - WFuzz**: `pentesting-web/web-tool-wfuzz.md`
+- **Web Vulnerabilities Methodology**: `pentesting-web/web-vulnerabilities-methodology.md`
+- **WebSocket Attacks**: `pentesting-web/websocket-attacks.md`
+- **XPATH injection**: `pentesting-web/xpath-injection.md`
+- **Connection Pool by Destination Example**: `pentesting-web/xs-search/connection-pool-by-destination-example.md`
+- **Connection Pool Examples**: `pentesting-web/xs-search/connection-pool-example.md`
+- **Cookie Bomb + Onerror XS Leak**: `pentesting-web/xs-search/cookie-bomb-+-onerror-xs-leak.md`
+- **CSS Injection Code**: `pentesting-web/xs-search/css-injection/css-injection-code.md`
+- **LESS Code Injection leading to SSRF & Local File Read**: `pentesting-web/xs-search/css-injection/less-code-injection.md`
+- **Event Loop Blocking + Lazy images**: `pentesting-web/xs-search/event-loop-blocking-+-lazy-images.md`
+- **JavaScript Execution XS Leak**: `pentesting-web/xs-search/javascript-execution-xs-leak.md`
+- **performance.now + Force heavy task**: `pentesting-web/xs-search/performance.now-+-force-heavy-task.md`
+- **performance.now example**: `pentesting-web/xs-search/performance.now-example.md`
+- **URL Max Length - Client Side**: `pentesting-web/xs-search/url-max-length-client-side.md`
+- **XS-Search/XS-Leaks**: `pentesting-web/xs-search.md`
+- **XSLT Server Side Injection (Extensible Stylesheet Languaje Transformations)**: `pentesting-web/xslt-server-side-injection-extensible-stylesheet-language-transformations.md`
+- **Abusing Service Workers**: `pentesting-web/xss-cross-site-scripting/abusing-service-workers.md`
+- **Chrome Cache to XSS**: `pentesting-web/xss-cross-site-scripting/chrome-cache-to-xss.md`
+- **Debugging Client Side JS**: `pentesting-web/xss-cross-site-scripting/debugging-client-side-js.md`
+- **Dom Clobbering**: `pentesting-web/xss-cross-site-scripting/dom-clobbering.md`
+- **DOM Invader**: `pentesting-web/xss-cross-site-scripting/dom-invader.md`
+- **DOM XSS**: `pentesting-web/xss-cross-site-scripting/dom-xss.md`
+- **Iframes in XSS, CSP and SOP**: `pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md`
+- **Integer Overflow (Web Applications)**: `pentesting-web/xss-cross-site-scripting/integer-overflow.md`
+- **JS Hoisting**: `pentesting-web/xss-cross-site-scripting/js-hoisting.md`
+- **Misc JS Tricks & Relevant Info**: `pentesting-web/xss-cross-site-scripting/other-js-tricks.md`
+- **PDF Injection**: `pentesting-web/xss-cross-site-scripting/pdf-injection.md`
+- **Server Side XSS (Dynamic PDF)**: `pentesting-web/xss-cross-site-scripting/server-side-xss-dynamic-pdf.md`
+- **Shadow DOM**: `pentesting-web/xss-cross-site-scripting/shadow-dom.md`
+- **Sniff Leak**: `pentesting-web/xss-cross-site-scripting/sniff-leak.md`
+- **SOME - Same Origin Method Execution**: `pentesting-web/xss-cross-site-scripting/some-same-origin-method-execution.md`
+- **Steal Info JS**: `pentesting-web/xss-cross-site-scripting/steal-info-js.md`
+- **WebAssembly linear memory corruption to DOM XSS (template overwrite)**: `pentesting-web/xss-cross-site-scripting/wasm-linear-memory-template-overwrite-xss.md`
+- **XSS in Markdown**: `pentesting-web/xss-cross-site-scripting/xss-in-markdown.md`
+- **XSSI (Cross-Site Script Inclusion)**: `pentesting-web/xssi-cross-site-script-inclusion.md`
+- **XXE - XEE - XML External Entity**: `pentesting-web/xxe-xee-xml-external-entity.md`
+
+### Reverse Engineering (tools, methods, malware API, Word macros, angr, Z3)
+
+- **Common API used in Malware**: `reversing/common-api-used-in-malware.md`
+- **Angr - Examples**: `reversing/reversing-tools-basic-methods/angr/angr-examples.md`
+- **Blobrunner**: `reversing/reversing-tools-basic-methods/blobrunner.md`
+- **Cheat Engine**: `reversing/reversing-tools-basic-methods/cheat-engine.md`
+- **Satisfiability Modulo Theories (SMT) - Z3**: `reversing/reversing-tools-basic-methods/satisfiability-modulo-theories-smt-z3.md`
+- **Word Macros**: `reversing/word-macros.md`
+
+### Steganography (audio, documents, text, network, workflow)
+
+- **Stego (Overview)**: `stego/README.md`
+
+### Windows & AD (Active Directory, Kerberos, NTLM, lateral movement, credential theft, mimikatz, local privesc, Cobalt Strike)
+
+- **TimeRoasting**: `windows-hardening/active-directory-methodology/TimeRoasting.md`
+- **MSSQL AD Abuse**: `windows-hardening/active-directory-methodology/abusing-ad-mssql.md`
+- **Abusing Active Directory ACLs/ACEs**: `windows-hardening/active-directory-methodology/acl-persistence-abuse/BadSuccessor.md`
+- **Shadow Credentials**: `windows-hardening/active-directory-methodology/acl-persistence-abuse/shadow-credentials.md`
+- **AD CS Account Persistence**: `windows-hardening/active-directory-methodology/ad-certificates/account-persistence.md`
+- **AD CS Certificate Theft**: `windows-hardening/active-directory-methodology/ad-certificates/certificate-theft.md`
+- **AD CS Domain Escalation**: `windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md`
+- **AD CS Domain Persistence**: `windows-hardening/active-directory-methodology/ad-certificates/domain-persistence.md`
+- **AD Certificates**: `windows-hardening/active-directory-methodology/ad-certificates.md`
+- **AD DNS Records**: `windows-hardening/active-directory-methodology/ad-dns-records.md`
+- **AD Dynamic Objects (dynamicObject) Anti-Forensics**: `windows-hardening/active-directory-methodology/ad-dynamic-objects-anti-forensics.md`
+- **Information in Printers**: `windows-hardening/active-directory-methodology/ad-information-in-printers.md`
+- **Active Directory Web Services (ADWS) Enumeration & Stealth Collection**: `windows-hardening/active-directory-methodology/adws-enumeration.md`
+- **ASREPRoast**: `windows-hardening/active-directory-methodology/asreproast.md`
+- **BadSuccessor: Privilege Escalation via Delegated MSA Migration Abuse**: `windows-hardening/active-directory-methodology/badsuccessor-dmsa-migration-abuse.md`
+- **BloodHound & Other Active Directory Enumeration Tools**: `windows-hardening/active-directory-methodology/bloodhound.md`
+- **Constrained Delegation**: `windows-hardening/active-directory-methodology/constrained-delegation.md`
+- **Custom SSP**: `windows-hardening/active-directory-methodology/custom-ssp.md`
+- **DCShadow**: `windows-hardening/active-directory-methodology/dcshadow.md`
+- **DCSync**: `windows-hardening/active-directory-methodology/dcsync.md`
+- **Diamond Ticket**: `windows-hardening/active-directory-methodology/diamond-ticket.md`
+- **DSRM Credentials**: `windows-hardening/active-directory-methodology/dsrm-credentials.md`
+- **External Forest Domain - One-Way (Outbound)**: `windows-hardening/active-directory-methodology/external-forest-domain-one-way-outbound.md`
+- **External Forest Domain - OneWay (Inbound) or bidirectional**: `windows-hardening/active-directory-methodology/external-forest-domain-oneway-inbound.md`
+- **Golden gMSA/dMSA Attack (Offline Derivation of Managed Service Account Passwords)**: `windows-hardening/active-directory-methodology/golden-dmsa-gmsa.md`
+- **Golden Ticket**: `windows-hardening/active-directory-methodology/golden-ticket.md`
+- **Kerberoast**: `windows-hardening/active-directory-methodology/kerberoast.md`
+- **Kerberos Authentication**: `windows-hardening/active-directory-methodology/kerberos-authentication.md`
+- **Kerberos Double Hop Problem**: `windows-hardening/active-directory-methodology/kerberos-double-hop-problem.md`
+- **Lansweeper Abuse: Credential Harvesting, Secrets Decryption, and Deployment RCE**: `windows-hardening/active-directory-methodology/lansweeper-security.md`
+- **LAPS**: `windows-hardening/active-directory-methodology/laps.md`
+- **LDAP Signing & Channel Binding Hardening**: `windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md`
+- **Over Pass the Hash/Pass the Key**: `windows-hardening/active-directory-methodology/over-pass-the-hash-pass-the-key.md`
+- **Pass the Ticket**: `windows-hardening/active-directory-methodology/pass-the-ticket.md`
+- **Password Spraying / Brute Force**: `windows-hardening/active-directory-methodology/password-spraying.md`
+- **Force NTLM Privileged Authentication**: `windows-hardening/active-directory-methodology/printers-spooler-service-abuse.md`
+- **PrintNightmare (Windows Print Spooler RCE/LPE)**: `windows-hardening/active-directory-methodology/printnightmare.md`
+- **Privileged Groups**: `windows-hardening/active-directory-methodology/privileged-groups-and-token-privileges.md`
+- **RDP Sessions Abuse**: `windows-hardening/active-directory-methodology/rdp-sessions-abuse.md`
+- **Resource-based Constrained Delegation**: `windows-hardening/active-directory-methodology/resource-based-constrained-delegation.md`
+- **SCCM Management Point NTLM Relay to SQL – OSD Policy Secret Extraction**: `windows-hardening/active-directory-methodology/sccm-management-point-relay-sql-policy-secrets.md`
+- **Security Descriptors**: `windows-hardening/active-directory-methodology/security-descriptors.md`
+- **SID-History Injection**: `windows-hardening/active-directory-methodology/sid-history-injection.md`
+- **Silver Ticket**: `windows-hardening/active-directory-methodology/silver-ticket.md`
+- **Skeleton Key**: `windows-hardening/active-directory-methodology/skeleton-key.md`
+- **Unconstrained Delegation**: `windows-hardening/active-directory-methodology/unconstrained-delegation.md`
+- **UAC - User Account Control**: `windows-hardening/authentication-credentials-uac-and-efs/uac-user-account-control.md`
+- **Windows Security Controls**: `windows-hardening/authentication-credentials-uac-and-efs.md`
+- **Antivirus (AV) Bypass**: `windows-hardening/av-bypass.md`
+- **Basic Win CMD for Pentesters**: `windows-hardening/basic-cmd-for-pentesters.md`
+- **PowerView/SharpView**: `windows-hardening/basic-powershell-for-pentesters/powerview.md`
+- **Checklist - Local Windows Privilege Escalation**: `windows-hardening/checklist-windows-privilege-escalation.md`
+- **Cobalt Strike**: `windows-hardening/cobalt-strike.md`
+- **AtExec / SchtasksExec**: `windows-hardening/lateral-movement/atexec.md`
+- **DCOM Exec**: `windows-hardening/lateral-movement/dcomexec.md`
+- **PsExec/Winexec/ScExec/SMBExec**: `windows-hardening/lateral-movement/psexec-and-winexec.md`
+- **RDPexec**: `windows-hardening/lateral-movement/rdpexec.md`
+- **DCOM Exec**: `windows-hardening/lateral-movement/scmexec.md`
+- **WinRM**: `windows-hardening/lateral-movement/winrm.md`
+- **WmiExec**: `windows-hardening/lateral-movement/wmiexec.md`
+- **Mythic**: `windows-hardening/mythic.md`
+- **Places to steal NTLM creds**: `windows-hardening/ntlm/places-to-steal-ntlm-creds.md`
+- **Windows Protocol Handler / ShellExecute Abuse (Markdown Renderers)**: `windows-hardening/protocol-handler-shell-execute-abuse.md`
+- **Mimikatz**: `windows-hardening/stealing-credentials/credentials-mimikatz.md`
+- **Windows Credentials Protections**: `windows-hardening/stealing-credentials/credentials-protections.md`
+- **WTS Impersonator**: `windows-hardening/stealing-credentials/wts-impersonator.md`
+- **Abusing Enterprise Auto-Updaters and Privileged IPC (e.g., Netskope, ASUS & MSI)**: `windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md`
+- **Access Tokens**: `windows-hardening/windows-local-privilege-escalation/access-tokens.md`
+- **ACLs - DACLs/SACLs/ACEs**: `windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md`
+- **AppendData/AddSubdirectory Permission over Service Registry**: `windows-hardening/windows-local-privilege-escalation/appenddata-addsubdirectory-permission-over-service-registry.md`
+- **Windows kernel EoP: Token stealing with arbitrary kernel R/W**: `windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md`
+- **COM Hijacking**: `windows-hardening/windows-local-privilege-escalation/com-hijacking.md`
+- **Creating Malicious MSI and Getting Root**: `windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md`
+- **Advanced DLL Side-Loading With HTML-Embedded Payload Staging**: `windows-hardening/windows-local-privilege-escalation/dll-hijacking/advanced-html-staged-dll-sideloading.md`
+- **Writable Sys Path +Dll Hijacking Privesc**: `windows-hardening/windows-local-privilege-escalation/dll-hijacking/writable-sys-path-dll-hijacking-privesc.md`
+- **DPAPI - Extracting Passwords**: `windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.md`
+- **From High Integrity to SYSTEM with Name Pipes**: `windows-hardening/windows-local-privilege-escalation/from-high-integrity-to-system-with-name-pipes.md`
+- **Integrity Levels**: `windows-hardening/windows-local-privilege-escalation/integrity-levels.md`
+- **JuicyPotato**: `windows-hardening/windows-local-privilege-escalation/juicypotato.md`
+- **Kernel Race Condition Exploitation via Object Manager Slow Paths**: `windows-hardening/windows-local-privilege-escalation/kernel-race-condition-object-manager-slowdown.md`
+- **Leaked Handle Exploitation**: `windows-hardening/windows-local-privilege-escalation/leaked-handle-exploitation.md`
+- **MSI Wrapper**: `windows-hardening/windows-local-privilege-escalation/msi-wrapper.md`
+- **Named Pipe Client Impersonation**: `windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md`
+- **Notepad++ Plugin Autoload Persistence & Execution**: `windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md`
+- **Abusing Tokens**: `windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md`
+- **Privilege Escalation with Autoruns**: `windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md`
+- **RoguePotato, PrintSpoofer, SharpEfsPotato, GodPotato**: `windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md`
+- **Secure Desktop Accessibility Registry Propagation LPE (RegPwn)**: `windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md`
+- **SeDebug + SeImpersonate - Copy Token**: `windows-hardening/windows-local-privilege-escalation/sedebug-+-seimpersonate-copy-token.md`
+- **SeImpersonate from High To System**: `windows-hardening/windows-local-privilege-escalation/seimpersonate-from-high-to-system.md`
+- **SeManageVolumePrivilege: Raw volume access for arbitrary file read**: `windows-hardening/windows-local-privilege-escalation/semanagevolume-perform-volume-maintenance-tasks.md`
+- **Windows Service Triggers: Enumeration and Abuse**: `windows-hardening/windows-local-privilege-escalation/service-triggers.md`
+- **Telephony tapsrv Arbitrary DWORD Write to RCE (TAPI Server Mode)**: `windows-hardening/windows-local-privilege-escalation/telephony-tapsrv-arbitrary-dword-write-to-rce.md`
+- **Admin Protection Bypasses via UIAccess**: `windows-hardening/windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md`
+- **Windows C Payloads**: `windows-hardening/windows-local-privilege-escalation/windows-c-payloads.md`
+- **Windows Registry Hive Exploitation Primitives**: `windows-hardening/windows-local-privilege-escalation/windows-registry-hive-exploitation.md`

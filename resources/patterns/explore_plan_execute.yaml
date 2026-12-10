@@ -54,7 +54,7 @@ nodes:
     If the session context shows that an approved plan already exists
     and this turn is a continue/approve resume, reuse the approved
     plan and let the workflow continue to execute_step.
-    Submit the plan as a checkpoint before any real execution.
+    Submit the plan as a review checkpoint before any real execution.
     In HITL mode the evaluator waits for human feedback;
     in autoapprove mode it is reviewed automatically.
     Return data with:

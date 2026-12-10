@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: agent
+  path: agent.py
+  description: "Async sub-agent lifecycle tools"
+  metadata:
+    exports: [subagent]

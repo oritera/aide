@@ -1,0 +1,84 @@
+name: craftloop
+description: Execute task with agentic knowledge recall, reflection, and accumulation for self-improving workspaces.
+template: craft
+max_steps: 25
+nodes:
+- id: start
+  type: intention
+  name: Understand Task
+  prompt: |
+    理解用户的目标。从 craft workspace 中召回相关经验：
+
+    craft_recall("<从任务中提取的关键词>")
+
+    返回的是 L1 摘要。高度相关的条目可用 fs 工具读取完整内容（L2）。
+
+    Return data with:
+    - objective: what the user wants
+    - relevant_experience: recalled insights
+    - gaps: areas with no prior experience
+  edge:
+  - to: execute
+    condition: task understood
+
+- id: execute
+  type: action
+  name: Execute Task
+  prompt: |
+    执行用户的任务，融入召回的经验。
+    应用 playbook 中的规则，借鉴类似案例，使用外部知识。
+    留意 gaps 中标记的空白领域——谨慎处理并记录发现。
+
+    完成后退一步反思：
+    1. 结果符合预期吗？哪里做得好，哪里可以更好？
+    2. 有没有发现新的模式或陷阱？
+    3. 如果明天有人用不同的输入做同样的任务，他最想知道什么？
+
+    Return data with:
+    - result: the task output
+    - execution_notes: observations and new discoveries
+    - new_insights: reusable patterns or techniques (empty if none)
+    - mistakes: errors to avoid next time (empty if none)
+  edge:
+  - to: execute
+    condition: execution needs another pass
+  - to: accumulate
+    condition: genuine insights worth recording were discovered
+  - to: done
+    condition: task complete and no new insights to record
+
+- id: accumulate
+  type: action
+  name: Accumulate
+  prompt: |
+    将经验写入 craft workspace。三层文档格式（frontmatter 自动注入）：
+
+    1. 规则/模式/陷阱 → 合并到 playbook（自动去重和蒸馏）：
+       craft_save("playbook/rules.md", "## <规则标题>\n<内容>", merge=True)
+       craft_save("playbook/patterns.md", "## <模式标题>\n<内容>", merge=True)
+       craft_save("playbook/pitfalls.md", "## <陷阱标题>\n<内容>", merge=True)
+
+    2. 执行案例 → 案例库（独立记录，不合并）：
+       craft_save("cases/<id>/reflection.md",
+         "## 概要\n<核心经验>\n\n## 详情\n<完整记录>", tags="...")
+
+    3. 补充外部知识（仅当发现知识空白时）：
+       craft_save("knowledge/sources/<id>.md", ..., tags="...")
+
+    merge=True 会自动判断：重复 → 跳过，可融合 → patch，全新 → 创建。
+
+    Return data with:
+    - result: the original task output (pass through)
+    - knowledge_delta: what was accumulated
+  edge:
+  - to: accumulate
+    condition: more insights to consolidate
+  - to: done
+    condition: knowledge accumulated
+
+- id: done
+  type: result
+  name: Done
+  prompt: |
+    The task is complete with a validated result. Any reusable insights
+    have been accumulated into the craft workspace.

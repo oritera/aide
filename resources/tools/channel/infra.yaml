@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: channel
+  path: channel.py
+  description: "Channel messaging tools for reply/send_message"
+  metadata:
+    exports: [reply, send_message]

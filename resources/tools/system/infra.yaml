@@ -1,0 +1,13 @@
+infras:
+- type: python
+  name: system
+  path: .
+  description: "System-level helper tools"
+  metadata:
+    exports: [desktop_screenshot]
+- type: python
+  name: system-control
+  path: early_exit.py
+  description: "Execution control tools"
+  metadata:
+    exports: [early_exit]

@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: checkpoint
+  path: checkpoint.py
+  description: "Checkpoint tools — submit reviewable artifacts (non-blocking, multiple allowed per action); evaluator tool (evaluation) scoped to EvalNode only."
+  metadata:
+    exports: [submit_checkpoint, ask_human, evaluation]

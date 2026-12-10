@@ -1,0 +1,97 @@
+name: explore_plan_execute
+description: Explore context, create plan, execute steps.
+max_steps: 12
+nodes:
+- id: start
+  type: intention
+  name: Understand Objective
+  prompt: |
+    Understand the user's objective and determine what context
+    needs to be explored before planning.
+    Return data with:
+    - objective: what the user wants to achieve
+    - exploration_targets: what areas to explore
+  edge:
+  - to: explore
+    condition: objective understood
+
+- id: explore
+  type: action
+  name: Explore Context
+  prompt: |
+    Explore the environment, codebase, or problem space to gather
+    the information needed before planning.
+    Use available tools to read files, search code, inspect state,
+    or gather any relevant context.
+    Prefer current workspace/task resources and current-run observations.
+    Do not treat prior session transcripts, notebooks, or `.aide/sessions/*`
+    artifacts as evidence for the current run unless the user explicitly asks
+    for session or trace forensics.
+    After exploring, assess whether enough context has been gathered to
+    create a reliable plan.
+    Return data with:
+    - findings: key observations and facts discovered
+    - constraints: limitations or requirements identified
+    - unknowns: remaining uncertainties (if any)
+    - ready_to_plan: whether findings are sufficient to plan
+  edge:
+  - to: explore
+    condition: critical unknowns remain and more context is needed
+  - to: execute_step
+    condition: approved plan already exists and execution should continue
+  - to: done
+    condition: approved review already exists and final report should be generated
+  - to: plan
+    condition: findings sufficient and ready to plan
+
+- id: plan
+  type: action
+  name: Create Plan
+  prompt: |
+    Based on the explored context, create a concrete execution plan.
+    Keep the plan compact for the current objective. Do not invent
+    extra bookkeeping-only steps once the user goal is already met.
+    If the session context shows that an approved plan already exists
+    and this turn is a continue/approve resume, reuse the approved
+    plan and let the workflow continue to execute_step.
+    Submit the plan as a checkpoint before any real execution.
+    In HITL mode the evaluator waits for human feedback;
+    in autoapprove mode it is reviewed automatically.
+    Return data with:
+    - steps: ordered list of actions to execute
+    - success_criteria: how to verify completion
+    - risks: potential issues and mitigations
+    - status: e.g. submitted or draft
+    - next_gate: e.g. checkpoint approval when applicable
+  edge:
+  - to: plan
+    condition: plan needs refinement
+  - to: execute_step
+    condition: plan ready
+
+- id: execute_step
+  type: action
+  name: Execute Step
+  prompt: |
+    Execute the next pending step from the plan.
+    Use available tools and context from exploration and prior steps.
+    If there is no real pending work left, do not fabricate another step.
+    In that case, return the completion evidence for the final step and
+    set remaining to 0.
+    After execution, evaluate whether the step succeeded and whether
+    all steps are now complete.
+    Return data with:
+    - step_index: which step was executed
+    - outcome: result of this step
+    - remaining: number of steps still pending
+  edge:
+  - to: execute_step
+    condition: concrete unfinished steps remain
+  - to: done
+    condition: all steps completed or success criteria already satisfied
+
+- id: done
+  type: result
+  name: Final Result
+  prompt: |
+    Produce the final report summarizing the executed plan and its outcome.

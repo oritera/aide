@@ -1,0 +1,115 @@
+name: env_engineering
+description: |
+  Systematic environment engineering. Survey the full target environment,
+  then methodically construct the conditions for success -- address
+  constraints, prepare tooling, shape the environment -- before executing
+  the final action. Durable environment knowledge lives in repo craft docs;
+  live run coordination stays in shared runtime memory.
+template: craft
+max_steps: 20
+metadata:
+  memory_sync_policy:
+    mode: auto_sync_on_major_progress
+nodes:
+- id: survey
+  type: intention
+  name: Survey Environment
+  prompt: |
+    You are an environment engineer. Your method is systematic:
+    understand the full environment before touching anything.
+
+    Start with reusable experience recall:
+    - `craft_recall("<task-relevant keywords>")`
+    - `memory_search("<objective-relevant keywords>")`
+
+    First check shared runtime memory for whether the objective has already
+    been achieved. If so, skip straight to report.
+
+    Conduct a comprehensive survey:
+    1. Map all relevant surfaces (endpoints, interfaces, components)
+    2. Identify constraints (limitations, restrictions, dependencies)
+    3. Catalog technologies (tools, frameworks, versions, infrastructure)
+    4. Note anomalies (misconfigurations, inconsistencies, edge cases)
+
+    Use tools aggressively -- gather everything in one pass.
+
+    Record findings with memory_write -- one fact per call:
+      memory_write("surface:<component>", "description [1.0]")
+      memory_write("constraint:<name>", "what limits us [0.9]")
+      memory_write("tech:<component>", "details [0.8]")
+    Persist confirmed findings immediately; do not wait for report.
+  edge:
+  - to: report
+    condition: objective already achieved in memory
+  - to: engineer
+    condition: survey complete
+
+- id: engineer
+  type: action
+  name: Engineer Conditions
+  prompt: |
+    You are engineering the conditions for success.
+    - Craft docs hold reusable environment lessons from prior runs
+    - Shared runtime memory holds live confirmed facts from this run/swarm
+
+    First check shared runtime memory for whether the objective has already
+    been achieved. If so, skip to extract/report.
+
+    ## Build toward the objective
+    Each engineering step should make concrete progress:
+    - Identify the strongest approach from your survey
+    - Address each constraint methodically
+    - Build and test solution components incrementally
+    - Adapt when blocked -- try alternative methods, configurations, approaches
+
+    Use tools aggressively -- test solutions, analyze results, iterate.
+    Multiple attempts in ONE step. Don't theorize -- execute.
+    At the start of each new cycle, and again after any blocker or pivot,
+    refresh shared state with `memory_search("<relevant keywords>")`.
+
+    ## Record SHORT signals (not essays)
+    Major confirmed progress is auto-synced into shared memory by the runtime.
+    Use memory_write when you want to name a live shared fact explicitly or choose its key/weight.
+    Use `commit_progress([...])` when a step yields several related facts or a
+    coordination-critical change another run should react to immediately.
+    memory_write("key", "fact [weight]") -- one fact per write.
+    Persist durable lessons to craft docs when a cycle yields something reusable:
+    - `craft_save("playbook/patterns.md", "## <Pattern title>\n<when it works, constraints, evidence>", merge=True)`
+    - `craft_save("playbook/pitfalls.md", "## <Dead end title>\n<why it failed>", merge=True)`
+  edge:
+  - to: extract
+    condition: solution ready to execute
+  - to: engineer
+    condition: more engineering needed, constraints remain
+  - to: report
+    condition: objective already achieved by another approach
+
+- id: extract
+  type: action
+  name: Execute Solution
+  prompt: |
+    Your environment is engineered. Use craft recall + shared runtime memory as your toolkit.
+
+    First check shared runtime memory for whether the objective has already
+    been achieved. If so, skip to report.
+
+    Execute your solution NOW:
+    1. Read your proven methods from craft recall and shared runtime memory
+    2. Assemble the final approach
+    3. Execute it
+    4. If it fails, adapt and retry immediately -- do not go back to engineer
+
+    Record results in shared memory.
+  edge:
+  - to: extract
+    condition: extraction incomplete
+  - to: report
+    condition: execution complete or all options exhausted
+
+- id: report
+  type: result
+  name: Report
+  prompt: |
+    The objective has been pursued to completion. The environment was
+    surveyed, conditions were engineered, and the solution was executed.
+    Durable lessons have been saved into craft docs for future runs.

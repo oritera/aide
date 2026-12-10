@@ -1,7 +1,97 @@
-.env
-data/
-workspace/
-corpora/
-*.log
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+ENV/
+env/
+
+# Local config & secrets
+.env
+.env.local
+.env.*.local
+aide.yaml
+config.yaml
+config.*.yaml
+.mcp.json
+
+# Runtime & APG artifacts
+.aide/
+.aide-infra/
+.aide-run-logs/
+.apg/
+.apg-infra/
+.intent/
+.claude/
+.cursor/
+.run/
+.run-logs/
+.sandbox_entry.py
+.craft.lock
+mutable-resources/
+*.log
+*_result.json
+*_log.txt
+*.html
+*.db
+*.sqlite
+*.sqlite3
+
+# Python caches & test outputs
+.mypy_cache/
 .pytest_cache/
+.ruff_cache/
+.cache/
+.benchmarks/
+.playwright-cli/
+coverage/
+test-results/
+.coverage
+
+# Lock files
+uv.lock
+poetry.lock
+Pipfile.lock
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+tmp/
+tmp_*/
+.tmp/
+.tmp-*
+dist_test/
+logs/
+nul
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

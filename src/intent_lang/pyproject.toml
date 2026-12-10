@@ -1,0 +1,24 @@
+[project]
+name = "intent-lang-dsl"
+version = "0.1.0"
+description = "Experimental Python DSL for AI-native intent execution (State + Intent algebra)"
+authors = [{name = "Aide Team"}]
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "aide",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["intent_lang"]
+package-dir = { "intent_lang" = "." }

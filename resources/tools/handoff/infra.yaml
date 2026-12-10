@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: handoff
+  path: handoff.py
+  description: "Handoff tools — cross-agent task transfer via IOA message patterns"
+  metadata:
+    exports: [handoff]

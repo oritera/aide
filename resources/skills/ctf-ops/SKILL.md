@@ -5,7 +5,7 @@ description: >
   自动注入所有 CTF worker 的 system prompt。
 always: true
 requires:
-  tools: [fs, memory]
+  tools: [mtp/fs, aide/memory]
 ---
 
 # CTF 运维指南

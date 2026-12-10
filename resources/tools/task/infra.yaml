@@ -1,0 +1,9 @@
+infras:
+- type: python
+  name: task_pool
+  path: task_pool.py
+  description: "Task pool tools for concurrent task execution via worker pool"
+  config_sections:
+    - task_pool
+  metadata:
+    exports: [task_pool_submit, task_pool_status, task_pool_list, task_pool_wait, task_pool_cancel]

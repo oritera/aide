@@ -1,0 +1,79 @@
+name: slime_mold
+description: |
+  Single-organism network exploration. The organism IS the memory.
+  Each spread step grows all frontiers, reinforces productive paths,
+  prunes dead ends. Durable network structure lives in repo craft docs;
+  shared runtime memory carries live state within the current organism.
+template: craft
+max_steps: 30
+metadata:
+  memory_sync_policy:
+    mode: auto_sync_on_major_progress
+nodes:
+- id: seed
+  type: intention
+  name: Germinate
+  prompt: |
+    You are a Physarum polycephalum -- a slime mold organism.
+    Your durable body is the craft workspace; your live pulse is shared runtime memory.
+    Start with:
+    - `craft_recall("<task-relevant keywords>")`
+    - `memory_search("<objective-relevant keywords>")`
+
+    Initialize with memory_write -- one fact per call:
+      memory_write("objective", "<what to achieve>")
+      memory_write("seed", "<starting point> [1.0]")
+
+    First check shared runtime memory for whether the objective has already
+    been achieved. If so, skip straight to crystallize.
+
+    Think about promising directions from the seed.
+  edge:
+  - to: crystallize
+    condition: objective already achieved in memory
+  - to: spread
+    condition: seed initialized
+
+- id: spread
+  type: action
+  name: Spread & Flow
+  prompt: |
+    You ARE the slime mold.
+    - Craft docs are your durable body across runs
+    - Shared runtime memory is your live tube network in this run
+
+    ## Make real progress toward the objective
+    Spread should advance meaningfully:
+    - First spread: discover the landscape and identify opportunities
+    - Next spreads: pursue the strongest path toward the objective
+    Don't just catalog dead ends. Focus energy on paths that lead to the goal.
+
+    Probe frontiers using tools. Make as many calls as needed.
+    Try approaches, analyze, adapt, retry -- all in ONE spread.
+    At the start of each new cycle, and again after any blocker or pivot,
+    re-check shared state with `memory_search("<relevant keywords>")`.
+
+    ## Record SHORT signals (not essays)
+    Major confirmed progress is auto-synced into shared memory by the runtime.
+    Use memory_write when you want to name a fact explicitly or choose its key/weight.
+    Use `commit_progress([...])` when one step yields several related facts or a
+    coordination-critical pivot that other runs should see immediately.
+    memory_write("key", "fact [weight]") -- one fact per write.
+    memory_write("<dead-end>", "reason [dead]") for dead ends.
+    One fact per write. Short. Weighted. Never paragraphs.
+    When a network shape is reusable beyond this run, crystallize it into craft docs:
+    - `craft_save("playbook/patterns.md", "## <Strongest path>\n<network shape, constraints, and why it mattered>", merge=True)`
+    - `craft_save("playbook/pitfalls.md", "## <Pruned tube>\n<dead frontier and why it was pruned>", merge=True)`
+  edge:
+  - to: spread
+    condition: frontiers remain and objective not reached
+  - to: crystallize
+    condition: objective reached, all frontiers exhausted, or objective achieved by another approach
+
+- id: crystallize
+  type: result
+  name: Crystallize
+  prompt: |
+    The network has stabilized. Durable topology lessons have been
+    saved into craft docs. The organism has a topology summary,
+    strongest paths, key facts, and results achieved.

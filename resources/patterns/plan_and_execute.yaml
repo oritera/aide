@@ -1,0 +1,47 @@
+name: plan_and_execute
+description: Create plan, execute steps sequentially, verify results.
+max_steps: 15
+nodes:
+- id: plan
+  type: intention
+  name: Create Plan
+  prompt: |
+    Break the user's objective into a numbered list of concrete steps.
+    Keep the plan minimal and directly tied to the objective. Do not add
+    extra summary-only or bookkeeping-only steps.
+    Return data with:
+    - steps: ordered list of action descriptions
+    - success_criteria: how to verify the objective is met
+  edge:
+  - to: execute_step
+    condition: plan ready
+
+- id: execute_step
+  type: action
+  name: Execute Step
+  prompt: |
+    Execute the next pending step from the plan.
+    Use available tools and context from previous steps.
+    If the plan is already complete, do not fabricate a new step.
+    Return the completion evidence for the final executed step and set
+    remaining to 0.
+    After execution, evaluate whether the step succeeded and whether
+    all steps are now complete.
+    Return data with:
+    - step_index: which step was executed
+    - outcome: result of this step
+    - remaining: number of steps still pending
+  edge:
+  - to: execute_step
+    condition: concrete unfinished steps remain
+  - to: done
+    condition: all steps completed and success criteria are satisfied
+  - to: plan
+    condition: results need revision and a new plan is required
+
+- id: done
+  type: result
+  name: Final Result
+  prompt: |
+    All plan steps have been executed successfully and the success
+    criteria are met. The objective is accomplished.

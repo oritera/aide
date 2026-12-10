@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: trace
+  path: trace.py
+  description: "Read-only tracing tools for auditing session evidence"
+  metadata:
+    exports: [trace_summary, trace_evidence, trace_events]

@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: craft
+  path: craft.py
+  description: "Craft workspace tools for self-improving knowledge"
+  metadata:
+    exports: [craft_recall, craft_save, craft_read, craft_ls, craft_status]

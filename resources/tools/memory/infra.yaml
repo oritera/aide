@@ -1,0 +1,17 @@
+infras:
+- type: python
+  name: memory
+  path: memory.py
+  description: "Workspace memory inspection and mutation tools"
+  config_sections:
+    - memory
+  metadata:
+    exports:
+      - memory_search
+      - memory_get
+      - memory_write
+      - memory_write_many
+      - commit_progress
+      - memory_forget
+      - memory_decay
+      - memory_prune

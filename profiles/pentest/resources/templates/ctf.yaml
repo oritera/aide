@@ -1,0 +1,22 @@
+name: ctf
+description: Multi-strategy CTF solver (ant-colony + EPE + ralphloop)
+builtin_tools:
+  - nuclei_templates
+  - task
+  - agent
+  - browser
+resources:
+  skills:
+    - ctf-ops
+  patterns:
+    - ant_colony
+    - explore_plan_execute
+    - ralphloop
+  tasks:
+    - __default__
+    - ctf-coordinator
+    - ctf-ant
+    - ctf-explorer
+    - ctf-ralph
+  prompts:
+    - ctf_overlay

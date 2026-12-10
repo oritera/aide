@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: hacktricks
+  path: hacktricks.py
+  description: "HackTricks offline corpus search and read"
+  metadata:
+    exports: [search, read]

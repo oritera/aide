@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: db
+  path: db.py
+  description: "Workspace-scoped database query tools"
+  metadata:
+    exports: [session_query, job_query]

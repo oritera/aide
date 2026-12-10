@@ -1,0 +1,163 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+from intent_claw.connector.loader import ConnectorLoader
+from intent_claw.models.connector import ConnectorJob, EventResult
+from intent_config import AideConfig, ConfigManager
+
+
+_RESOURCE_YAML = (
+    Path(__file__).resolve().parents[3]
+    / "src"
+    / "intent_claw"
+    / "workspace"
+    / "resources"
+    / "gitlab.yaml"
+)
+
+
+def _write_resource_connector(tmp_path: Path) -> tuple[object, object]:
+    workspace = tmp_path
+    connectors_dir = workspace / "connectors"
+    connectors_dir.mkdir()
+    code = yaml.safe_load(_RESOURCE_YAML.read_text(encoding="utf-8"))["connector"]
+    connector_path = connectors_dir / "gitlab_connector.py"
+    connector_path.write_text(code, encoding="utf-8")
+
+    loader = ConnectorLoader(workspace)
+    loader.discover()
+    connector = loader.get("gitlab-issues")
+    assert connector is not None
+    module = sys.modules[connector.__class__.__module__]
+    return connector, module
+
+
+@pytest.fixture
+def _restore_config_manager_state():
+    manager = ConfigManager()
+    original_config = manager._config
+    original_config_path = manager._config_path
+    original_model = manager._model
+    try:
+        yield manager
+    finally:
+        manager._config = original_config
+        manager._config_path = original_config_path
+        manager._model = original_model
+
+
+@pytest.fixture
+def gitlab_config(monkeypatch: pytest.MonkeyPatch, _restore_config_manager_state):
+    for key in (
+        "GITLAB_URL",
+        "GITLAB_TOKEN",
+        "GITLAB_PROJECT_ID",
+        "GITLAB_ISSUE_LABELS",
+        "GITLAB_EVENT_PAYLOAD",
+    ):
+        monkeypatch.delenv(key, raising=False)
+
+    config = AideConfig()
+    config.claw.integrations["gitlab"] = {
+        "url": "https://gitlab.example.com",
+        "token": "glpat-test",
+        "project_id": "123",
+        "labels": "triage",
+    }
+    ConfigManager().set_runtime_config(config)
+    return config
+
+
+class _FakeResponse:
+    def __init__(self, payload: object, *, status_code: int = 200, text: str = "") -> None:
+        self._payload = payload
+        self.status_code = status_code
+        self.text = text
+
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            raise RuntimeError(f"http {self.status_code}")
+
+    def json(self) -> object:
+        return self._payload
+
+
+@pytest.mark.asyncio
+async def test_api_fetch_uses_config_values(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, gitlab_config):
+    connector, module = _write_resource_connector(tmp_path)
+    calls: dict[str, object] = {}
+
+    class _FakeClient:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+        async def get(self, url: str, params: dict[str, str] | None = None):
+            calls["url"] = url
+            calls["params"] = params
+            return _FakeResponse([
+                {
+                    "iid": 7,
+                    "title": "Fix integration config",
+                    "description": "details",
+                    "updated_at": "2026-03-13T00:00:00Z",
+                }
+            ])
+
+    monkeypatch.setattr(module.httpx, "AsyncClient", lambda **kwargs: _FakeClient())
+
+    events = await connector.fetch()
+
+    assert len(events) == 1
+    assert calls["url"] == "https://gitlab.example.com/api/v4/projects/123/issues"
+    assert calls["params"] == {"state": "opened", "labels": "triage", "per_page": "20"}
+    assert events[0].metadata["project"] == "123"
+    assert events[0].metadata["ingress_session_id"] == "123#7"
+
+
+@pytest.mark.asyncio
+async def test_on_complete_uses_config_base_url(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, gitlab_config):
+    connector, module = _write_resource_connector(tmp_path)
+    calls: dict[str, object] = {}
+
+    class _FakeClient:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+        async def post(self, url: str, json: dict[str, str] | None = None):
+            calls["url"] = url
+            calls["json"] = json
+            return _FakeResponse({}, status_code=201)
+
+    monkeypatch.setattr(module.httpx, "AsyncClient", lambda **kwargs: _FakeClient())
+
+    job = ConnectorJob(
+        id="job-1",
+        connector_name="gitlab-issues",
+        trigger="manual",
+        created_at="2026-03-13T00:00:00Z",
+        results=[
+            EventResult(
+                index=0,
+                key="issue-7",
+                status="success",
+                result="done",
+                duration_ms=1,
+            )
+        ],
+    )
+
+    await connector.on_complete(job)
+
+    assert calls["url"] == "https://gitlab.example.com/api/v4/projects/123/issues/7/notes"
+    assert calls["json"] == {"body": "done\n\n---\n<sub>Generated by aide</sub>"}

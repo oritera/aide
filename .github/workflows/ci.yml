@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.group }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: aop-core
+            paths: >-
+              tests/unit/core/test_aop_consumer.py
+              tests/unit/core/test_checkpoint_mechanism.py
+              tests/unit/core/test_evaluate_runtime_metadata.py
+              tests/unit/core/test_pydantic_executor_event_publication.py
+              tests/unit/core/test_user_input_injection.py
+          - group: cli-ioa
+            paths: tests/unit/cli tests/unit/ioa
+          - group: gateway-session-task
+            paths: >-
+              tests/unit/gateway/test_aop_service.py
+              tests/unit/gateway/test_gateway_routes_unit.py
+              tests/unit/session/test_recorder_serialization.py
+              tests/unit/task/test_manager.py
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve MTP revision
+        id: mtp
+        run: echo "ref=$(git rev-parse HEAD:src/mtp)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore MTP source snapshot
+        run: |
+          archive=".github/vendor/mtp-${{ steps.mtp.outputs.ref }}.tar.gz"
+          test -f "$archive"
+          mkdir -p src/mtp
+          tar -xzf "$archive" -C src/mtp
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Configure git
+        run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@test"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run tests
+        run: python -m pytest ${{ matrix.paths }} --tb=short
+
+  lint:
+    name: Python formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Black
+        run: pip install black
+
+      - name: Check changed runtime and CLI paths
+        run: >-
+          black --check --target-version py311
+          aide/cli/cmd/chat.py
+          aide/cli/cmd/reindex.py
+          aide/cli/cmd/session.py
+          aide/cli/cmd/task.py
+          aide/cli/cmd/workspace.py
+          src/intent_claw/agent/loop.py
+          src/intent_claw/ioa/autostart.py
+          src/intent_claw/ioa/client.py
+          src/intent_claw/workspace/_lifecycle.py
+          src/intent_config/manager.py
+          tests/unit/cli/test_cli_chat_command.py
+          tests/unit/cli/test_session_cli.py
+          tests/unit/cli/test_task_cli.py
+          tests/unit/ioa/test_client.py
+          tests/integration/session/test_session_resume.py
+
+  ci-ok:
+    name: CI OK
+    needs: [python, lint]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        run: |
+          test "${{ needs.python.result }}" = "success"
+          test "${{ needs.lint.result }}" = "success"

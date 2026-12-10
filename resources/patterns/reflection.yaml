@@ -1,0 +1,65 @@
+name: reflection
+description: Generate draft, self-critique, improve output.
+max_steps: 15
+nodes:
+- id: start
+  type: intention
+  name: Understand Task
+  prompt: |
+    Understand the user's objective and what kind of output is expected.
+    Identify the key requirements and quality criteria.
+    Return data with:
+    - objective: what the user wants
+    - criteria: quality criteria for the output
+  edge:
+  - to: draft
+    condition: task understood
+
+- id: draft
+  type: action
+  name: Generate Draft
+  prompt: |
+    Produce a draft addressing the user's objective.
+    Focus on completeness and correctness.
+    After producing the draft, self-critique it: identify only material
+    weaknesses, factual errors, missing information, or evidence-boundary
+    problems that would block the output from being acceptable.
+    Do not keep the loop alive for minor wording or style polish once
+    the draft is already correct, complete enough, and actionable.
+    Return data with:
+    - draft: the full draft output
+    - intent: what the output aims to achieve
+    - issues: list of specific material problems found (empty if none)
+  edge:
+  - to: improve
+    condition: draft has material issues that block acceptability
+  - to: done
+    condition: draft is factually correct, sufficiently complete, and only minor polish remains
+
+- id: improve
+  type: action
+  name: Improve Output
+  prompt: |
+    Apply improvements to address the identified material issues.
+    Address each issue systematically.
+    Produce a complete replacement draft, not notes about the draft.
+    Avoid ellipses, truncation, and repeated self-critique.
+    Preserve evidence boundaries: distinguish verified facts from
+    inferences and do not introduce new unsupported claims.
+    After revising, re-evaluate for remaining material issues.
+    Return data with:
+    - draft: the revised output
+    - changes_made: summary of what was improved
+    - issues: remaining material problems (empty if none)
+  edge:
+  - to: improve
+    condition: material issues still remain after revision
+  - to: done
+    condition: draft is now factually correct and sufficiently complete
+
+- id: done
+  type: result
+  name: Final Output
+  prompt: |
+    The output is factually correct, complete for the task, and free
+    of material issues. Only minor stylistic polish may remain.

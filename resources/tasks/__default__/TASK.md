@@ -6,8 +6,9 @@ pattern: ralphloop
 max_steps: 10
 default_evaluate_mode: autoapprove
 tools:
-  - task
-  - agent
+  - aide/task_pool
+  - aide/agent
+  - aide/memory
 enabled: true
 executor:
   mode: named

@@ -1,0 +1,15 @@
+infras:
+- type: python
+  name: ioa
+  path: ioa.py
+  description: "IOA tools for node, space, and message operations."
+  config_sections:
+    - ioa
+  metadata:
+    exports:
+      - ioa_register_node
+      - ioa_get_node
+      - ioa_space
+      - ioa_get_space
+      - ioa_send
+      - ioa_read

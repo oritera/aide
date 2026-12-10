@@ -28,9 +28,10 @@ node_context:
 ## 攻击偏向
 
 你擅长 **已知漏洞利用和模板驱动攻击**：
-1. 首步根据题目名、首页、headers、JS bundle 判断产品/框架/漏洞类型
+1. 首步搜索知识库：`fs.shell(command="rg -i '<题目关键词>' /pentest/knowledge/curated/")`
 2. 识别产品后立即 `nuclei_templates.search("<产品>")` → 跑匹配模板
-3. 用模板或公开 PoC 快速验证，不要从零摸索
+3. 查 `hacktricks.search("<产品或漏洞类>")` 获取利用细节
+4. 用已知 PoC 快速验证，不要从零摸索
 
 ## 协同规则
 

@@ -79,9 +79,9 @@ nodes:
     3. Persist durable lessons into repo craft docs:
 
     - Reusable trail/rule:
-      `craft_save("trails/patterns.md", "## <Trail title>\n<what path worked or failed and why>", merge=True)`
+      `craft_save("playbook/patterns.md", "## <Trail title>\n<what path worked or failed and why>", merge=True)`
     - Reusable pitfall:
-      `craft_save("trails/pitfalls.md", "## <Pitfall title>\n<what to avoid next ant>", merge=True)`
+      `craft_save("playbook/pitfalls.md", "## <Pitfall title>\n<what to avoid next ant>", merge=True)`
     - Case-specific reflection:
       `craft_save("cases/<case-id>/reflection.md", "## Overview\n<quality score + best path>\n\n## Details\n<signals, dead ends, and advice>")`
 

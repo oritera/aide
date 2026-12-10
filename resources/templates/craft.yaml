@@ -1,0 +1,7 @@
+name: craft
+description: Self-improving workspace with craft knowledge tools
+toolsets:
+  - aide/craft
+resources:
+  patterns:
+    - craftloop

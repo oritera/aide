@@ -1,26 +1,84 @@
+# aide Docker Compose — gateway + worker services
+#
+# Quick start:
+#   cp .env.example .env          # fill API keys
+#   docker compose up aide-worker
+#
+# Runtime configuration is loaded from aide.yaml and then overwritten by env.
+# These env vars are the only supported startup overrides for provider selection:
+#   AIDE_PROVIDER         — Provider / executor name (openai, anthropic, codex, claude-code)
+#   AIDE_MODEL            — Model name
+#   AIDE_API_KEY          — Provider API key / token
+#   AIDE_BASE_URL         — Custom API base URL
+#   AIDE_MAX_RETRIES      — Provider retry count
+#   AIDE_PROJECT          — Host project path (default: .)
+#   AIDE_PORT             — Published port (default: 8000)
+#   AIDE_THREADS          — Worker concurrency (default: 5)
+
 services:
-  aide-worker:
+  # ── Gateway mode (HTTP API server) ──────────────────────────────
+  aide-gateway:
+    image: ${AIDE_IMAGE:-ghcr.io/oritera/aide:latest}
     build:
       context: .
-      dockerfile: Dockerfile.worker
+      dockerfile: Dockerfile
       args:
-        AIDE_INSTALL_SPEC: ${AIDE_INSTALL_SPEC:-git+https://github.com/chainreactors/aide.git}
+        DEBIAN_MIRROR: ${DEBIAN_MIRROR:-}
+        DEBIAN_SECURITY_MIRROR: ${DEBIAN_SECURITY_MIRROR:-}
+        IOA_REPO: ${IOA_REPO:-chainreactors/ioa}
+        IOA_RELEASE: ${IOA_RELEASE:-latest}
+    ports:
+      - "${AIDE_PORT:-8000}:8000"
     volumes:
-      - ${WORKSPACE:-./workspace}:/workspace
-      - ${DATA_ROOT:-./data/intent}:/data/intent
-      - ${NUCLEI_TEMPLATES:-./pentest/nuclei-templates}:/pentest/nuclei-templates:ro
+      - ${AIDE_PROJECT:-.}:/workspace
+      - aide-data:/data
+    env_file:
+      - path: .env
+        required: false
     environment:
-      AIDE_PROVIDER: ${AIDE_PROVIDER:-openai}
-      AIDE_MODEL: ${AIDE_MODEL:-gpt-5.4}
-      AIDE_CODEX_MODEL: ${AIDE_CODEX_MODEL:-}
-      AIDE_API_KEY: ${AIDE_API_KEY:-}
-      AIDE_BASE_URL: ${AIDE_BASE_URL:-}
-      AIDE_CLAUDE_MODEL: ${AIDE_CLAUDE_MODEL:-}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-}
-      AIDE_MAX_RETRIES: ${AIDE_MAX_RETRIES:-10}
-      AIDE_CALLBACK_HOST: ${AIDE_CALLBACK_HOST:-}
-      AIDE_CALLBACK_PORT: ${AIDE_CALLBACK_PORT:-9999}
-      AIDE_CALLBACK_URL: ${AIDE_CALLBACK_URL:-}
-    network_mode: host
+      - AIDE_PROVIDER=${AIDE_PROVIDER:-openai}
+      - AIDE_MODEL=${AIDE_MODEL:-gpt-5.1-all}
+      - AIDE_API_KEY=${AIDE_API_KEY:-}
+      - AIDE_BASE_URL=${AIDE_BASE_URL:-}
+      - AIDE_MAX_RETRIES=${AIDE_MAX_RETRIES:-10}
+      - AIDE_DATA_ROOT=/data
+      - AIDE_WORKSPACE=/workspace
+      - AIDE_SANDBOX_ENABLED=false
+      - AIDE_MODE=gateway
     restart: unless-stopped
+
+  # ── Worker mode (task executor) ─────────────────────────────────
+  aide-worker:
+    image: ${AIDE_IMAGE:-ghcr.io/oritera/aide:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DEBIAN_MIRROR: ${DEBIAN_MIRROR:-}
+        DEBIAN_SECURITY_MIRROR: ${DEBIAN_SECURITY_MIRROR:-}
+        IOA_REPO: ${IOA_REPO:-chainreactors/ioa}
+        IOA_RELEASE: ${IOA_RELEASE:-latest}
+    command: ["worker"]
+    ports:
+      - "${AIDE_PORT:-8000}:8000"
+    volumes:
+      - ${AIDE_PROJECT:-.}:/workspace
+      - aide-data:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - AIDE_PROVIDER=${AIDE_PROVIDER:-openai}
+      - AIDE_MODEL=${AIDE_MODEL:-gpt-5.1-all}
+      - AIDE_API_KEY=${AIDE_API_KEY:-}
+      - AIDE_BASE_URL=${AIDE_BASE_URL:-}
+      - AIDE_MAX_RETRIES=${AIDE_MAX_RETRIES:-10}
+      - AIDE_DATA_ROOT=/data
+      - AIDE_WORKSPACE=/workspace
+      - AIDE_THREADS=${AIDE_THREADS:-5}
+      - AIDE_SANDBOX_ENABLED=false
+      - AIDE_MODE=worker
+    restart: unless-stopped
+
+volumes:
+  aide-data:

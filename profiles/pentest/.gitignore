@@ -1,0 +1,7 @@
+.env
+data/
+workspace/
+corpora/
+*.log
+__pycache__/
+.pytest_cache/

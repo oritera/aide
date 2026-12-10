@@ -1,0 +1,171 @@
+[project]
+name = "aide"
+version = "0.1.0"
+description = "Intent language runtime and SDK with Pattern YAML graph support"
+authors = [{name = "Aide Team"}]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pydantic-ai-slim[anthropic,mcp,openai]>=1.96.0",
+    "meta-tooling-protocol[mcp]>=0.1.2,<0.2.0",
+    "pyyaml>=6.0",
+    "rich>=13.0.0",
+    "typer>=0.9.0",
+    "anthropic>=0.40.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.25.0",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "sqlmodel>=0.0.16",
+    "asyncpg>=0.29.0",
+    "greenlet>=3.0.0",
+    "datamodel-code-generator>=0.25.0",
+    "jinja2>=3.0.0",
+    "nbformat>=5.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.23.0",
+    "apscheduler>=3.10.0,<4.0",
+    "loguru>=0.7.0",
+    "aiohttp>=3.9.0",
+    "anyio>=4.0.0",
+    "pydantic-graph>=1.96.0",
+    "claude-code-sdk>=0.0.23",
+    "protobuf>=6.33.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+web = [
+    "starlette>=0.27.0",
+    "uvicorn[standard]>=0.23.0",
+]
+channels = [
+    "dingtalk-stream>=0.16.0",
+    "lark-oapi>=1.0.0",
+    "python-telegram-bot>=20.0",
+]
+experimental = [
+    "intent-lang-dsl>=0.1.0,<0.2.0",
+]
+
+[project.scripts]
+aide = "aide.cli.app:main"
+
+[tool.setuptools]
+packages = [
+    "aide",
+    "aide.cli",
+    "aide.cli.cmd",
+    "aide.cli.display",
+    "aide.cli.interactive",
+    "intent_config",
+    "intent_core",
+    "intent_core.aop",
+    "intent_core.aop.exec",
+    "intent_core.aop.file",
+    "intent_core.aop.pty",
+    "intent_core.aop.sco",
+    "intent_core.aop.tool",
+    "intent_core.config",
+    "intent_core.executor",
+    "intent_core.models",
+    "intent_core.parser",
+    "intent_core.runtime",
+    "intent_core.utils",
+    "intent_core.web",
+    "intent_claw",
+    "intent_claw.models",
+    "intent_claw.agent",
+    "intent_claw.memory",
+    "intent_claw.session",
+    "intent_claw.skills",
+    "intent_claw.channels",
+    "intent_claw.gateway",
+    "intent_claw.cron",
+    "intent_claw.connector",
+    "intent_claw.ingress",
+    "intent_claw.tools",
+    "intent_claw.workspace",
+    "intent_claw.workspace.resources",
+    "intent_claw.registry",
+    "intent_claw.patterns",
+    "intent_claw.sandbox",
+    "intent_claw.hooks",
+    "intent_core.tracing",
+    "intent_claw.ioa",
+]
+package-dir = { "intent_config" = "src/intent_config", "intent_core" = "src/intent_core", "aide" = "aide", "intent_claw" = "src/intent_claw" }
+
+[tool.setuptools.package-data]
+"*" = [
+    "resources/**/*",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv.sources]
+# Monorepo-only development overrides.
+# Published package metadata still depends on the separately versioned package
+# names above, so end users can install MTP and Aide independently.
+meta-tooling-protocol = { path = "./src/mtp", editable = true }
+intent-lang-dsl = { path = "./src/intent_lang", editable = true }
+
+[tool.aide.clean_package]
+output = "../aide_{version}.zip"
+archive_root = "aide"
+stage_root = "../.tmp"
+extra_files = [
+    "Makefile",
+    "scripts/aide-docker-entrypoint.sh",
+    "scripts/package_clean.py",
+    "tests/unit/ioa/test_client.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+markers = [
+    "unit: marks deterministic isolated tests",
+    "slow: marks tests that call real LLM APIs",
+    "benchmark: marks performance-oriented regression checks",
+    "live: marks tests that hit real external systems, SDKs, CLIs, or live services",
+    "manual: marks tests or scripts intended for manual execution only",
+    "integration: marks in-process multi-component integration tests",
+]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+    "--disable-warnings",
+    "-m", "not slow and not live and not manual and not benchmark",
+]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = ["src", "src/mtp", "src/intent_lang"]
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+follow_imports = "normal"

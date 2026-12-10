@@ -1,0 +1,12 @@
+infras:
+- type: python
+  name: team
+  path: team.py
+  description: "Team collaboration via IOA broadcast"
+  metadata:
+    exports:
+      - team_create
+      - team_send
+      - team_read
+      - team_members
+      - team_discover

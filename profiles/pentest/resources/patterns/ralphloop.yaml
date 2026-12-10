@@ -1,0 +1,32 @@
+name: ralphloop
+description: Retry one action until evaluation passes.
+nodes:
+- id: start
+  type: intention
+  name: RalphLoop Start
+  prompt: |
+    Understand the user's objective and start the first attempt.
+    Preserve useful context for possible retries.
+  edge:
+  - to: run
+    condition: start loop
+
+- id: run
+  type: action
+  name: RalphLoop Action
+  prompt: |
+    Execute one attempt toward the user's objective.
+    Return data with:
+    - attempt_summary: what was done this attempt
+    - candidate_result: current output for evaluation
+  edge:
+  - to: run
+    condition: candidate_result does not satisfy the objective and retry is worthwhile
+  - to: done
+    condition: candidate_result satisfies the objective
+
+- id: done
+  type: result
+  name: RalphLoop Finish
+  prompt: |
+    The objective is fully satisfied with a verified, complete result.

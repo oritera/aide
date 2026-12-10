@@ -1,0 +1,108 @@
+name: debate
+description: IOA-backed three-agent cross-debate coordinator with task-pool worker rounds.
+max_steps: 1
+nodes:
+- id: run_debate
+  type: intention
+  name: Run Protocol Debate
+  prompt: |
+    Execute the complete debate protocol in this entry node.
+
+    Determine the topic from the user input. If it is empty, use:
+    对于走流量路线快速发展更好还是基于技术慢慢沉淀更好
+
+    The user only supplies a natural-language topic, for example:
+    aide task run debate "对于走流量路线快速发展更好还是基于技术慢慢沉淀更好"
+    Do not ask the user to manually create or pass a space_id, root message, or
+    start_message_id. The judge must create those protocol objects internally
+    and pass them to isolated workers through task pool source_data.
+
+    Default to 2 rounds unless the user explicitly asks for a different count.
+    Each round has three worker roles: debate-pro, debate-con, and
+    debate-analyst.
+
+    Required protocol:
+    1. Register exactly four stable IOA participant nodes before the debate starts:
+       debate-judge, debate-pro, debate-con, and debate-analyst. These are
+       protocol identities. Do not create a new pro/con/analyst node per round.
+    2. Create one run-scoped unique IOA space and join all four participant
+       nodes to that space. The space name must include both a topic hash and
+       a per-run nonce/uuid, for example debate-<topic_hash>-<run_nonce>.
+       Do not use only the topic hash, because repeated runs would rejoin old
+       spaces.
+       ioa_space only accepts node_id, name, and description; do not pass
+       join_mode or other temporary parameters.
+    3. Send exactly one debate_start message with topic, rounds, participants,
+       rules, and deliverable. participants must include the four node ids.
+    4. For each round, submit debate-pro and debate-con first. After both are
+       complete and visible in IOA, submit debate-analyst to reply to both
+       sides or extract key conclusions. Call the
+       injected task pool functions directly as:
+       task_pool_submit(...), task_pool_status(), task_pool_list(...),
+       and task_pool_wait(...).
+       If you import tools, use:
+       from mtp.tools import aide
+       aide.task_pool_submit(...)
+       Do not write pro/con debate_claim messages yourself. If task_pool_submit
+       is unavailable, fail the node instead of simulating workers.
+       - task_name="debate-pro"
+       - task_name="debate-con"
+       - task_name="debate-analyst"
+       Each source_data must include topic, space_name, space_id,
+       start_message_id, judge_node_id, pro_node_id, con_node_id,
+       analyst_node_id, participant_node_id, participant_role, round, and
+       round_goal. The analyst source_data must also include the latest
+       pro/con claim ids it should reply to.
+       Workers must reuse participant_node_id when calling ioa_space,
+       ioa_read, and ioa_send. If a worker registers a fresh debate-pro,
+       debate-con, or debate-analyst node, treat the round as invalid.
+    5. After each round, poll task_pool_status/task_pool_list until there are no
+       pending/running debate-pro, debate-con, or debate-analyst items for
+       that round. Prefer:
+       task_pool_wait(task_names="debate-pro,debate-con,debate-analyst",
+       timeout_seconds=900, poll_seconds=3), and proceed only if it returns
+       WAIT_COMPLETE.
+    6. Before sending debate_start, if the joined IOA space already contains
+       historical messages or same-role nodes that were not registered for this
+       run, create a fresh nonce-based space and restart setup. After
+       debate_start is sent, any duplicate role in the same space is a protocol
+       identity leak and must fail the run instead of being treated as another
+       valid debater.
+    7. Read IOA context from start_message_id and verify at least one pro and
+       one con debate_claim for the round from the stable pro_node_id and
+       con_node_id, plus one analyst debate_reply or debate_key_conclusion
+       from analyst_node_id. If that scoped read is missing a message,
+       cross-check the full space with ioa_read(..., limit=100) before retrying.
+       Also verify the IOA space has only one participant node per role:
+       debate-judge, debate-pro, debate-con, debate-analyst.
+    8. Before the conclusion, call task_pool_wait for all three debate workers
+       one final time and verify task_pool_list(status="running") and
+       task_pool_list(status="pending") are empty for those tasks. Then read IOA
+       context again and send exactly one debate_conclusion message.
+
+    The debate_conclusion content must include:
+    - type: "debate_conclusion"
+    - topic
+    - decision
+    - winner: "pro" | "con" | "balanced"
+    - scores: {"pro": number, "con": number}
+    - rationale
+    - best_arguments
+    - key_conclusions
+    - cross_replies
+    - risks
+    - next_action
+
+    Send debate_conclusion with ioa_send(..., ref_messages=[...]). The
+    ref_messages list must include the final pro and con claim ids, plus the
+    analyst key conclusion/reply ids and any other decisive claims you cite. Do
+    not put refs only inside content.
+
+    Return a concise final report for the user with:
+    - IOA space id
+    - debate_start message id
+    - conclusion message id
+    - analyst reply / key conclusion message id
+    - winner / decision
+    - 3-6 high-signal reasons
+    - key conclusions

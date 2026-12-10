@@ -1,0 +1,7 @@
+infras:
+- type: python
+  name: fs
+  path: fs.py
+  description: "Workspace-scoped filesystem and shell tools"
+  metadata:
+    exports: [read, write, edit, delete, glob, ripgrep, shell]
