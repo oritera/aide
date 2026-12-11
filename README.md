@@ -107,7 +107,7 @@ while (goal - state).facts:          # 只要还缺事实，就继续推进
 
 串行（`*`）、并行（`|`）、差值（`-`）、分支（`%`）、回滚（`~`）均直接映射为 Python 运算符，完整形式化推导见 [`intent-logic.md`](./docs/intent-lang/intent-logic.md) 与 [`guide.md`](./docs/intent-lang/guide.md)。
 
-### MTP（[oritera/meta-tooling-protocol](https://github.com/oritera/meta-tooling-protocol) · [`src/mtp/`](./src/mtp)）— 用 Python 替代「乒乓式」工具调用
+### MTP（[oritera/meta-tooling-protocol](https://github.com/oritera/meta-tooling-protocol)）— 用 Python 替代「乒乓式」工具调用
 
 传统工具调用每执行一步都要和模型往返一次，既慢又费上下文。MTP 给模型一个**持久化 Python 运行时**，把各类 API 和本地工具变成可直接编写的 Python 函数——模型一次写完循环、过滤和并发逻辑，只把精简结果带回对话：
 
@@ -131,8 +131,11 @@ flowchart LR
 ## Quick Start
 
 ```bash
-# 1. 克隆并安装（需要 Python 3.11+ 与 uv）
-git clone --recursive https://github.com/oritera/aide.git
+# 1. 安装（需要 Python 3.11+ 与 git，MTP 依赖将自动从 GitHub 安装）
+pip install "git+https://github.com/oritera/aide.git"
+
+# 或克隆源码并在本地虚拟环境安装（需要 uv）
+git clone https://github.com/oritera/aide.git
 cd aide
 make install && source .venv/bin/activate   # Windows 请使用 .\install.ps1
 
@@ -162,7 +165,6 @@ src/
   intent_core/            # APG runtime, Supervisor FSM, executors, EventBus
   intent_claw/            # Claw-like orchestration: workspaces, sessions, channels, HITL
   intent_lang/            # [Experimental] Intent Logic Python DSL (State / Intent / 6 laws)
-  mtp/                    # Meta Tooling Protocol (submodule -> oritera/meta-tooling-protocol)
 profiles/
   pentest/                # Pentest/CTF domain profile (formerly aide-for-pentest)
 resources/                # Built-in patterns, prompts, skills, tasks, tools
@@ -179,4 +181,4 @@ pytest
 
 ## License
 
-TBD
+[GNU AGPLv3](./LICENSE)

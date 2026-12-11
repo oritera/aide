@@ -2,10 +2,20 @@
 
 ## 安装
 
-### Linux / macOS / WSL
+### 通过 pip 直接从 GitHub 安装
 
 ```bash
-git clone --recursive https://github.com/oritera/aide.git
+# 需要 Python 3.11+ 与 git（MTP 依赖会自动从 GitHub 安装）
+pip install "git+https://github.com/oritera/aide.git"
+
+# 可选：包含实验性 intent-lang DSL
+pip install "aide[experimental] @ git+https://github.com/oritera/aide.git"
+```
+
+### Linux / macOS / WSL（源码开发安装）
+
+```bash
+git clone https://github.com/oritera/aide.git
 cd aide
 make install
 source .venv/bin/activate
@@ -17,10 +27,10 @@ make install-ioa
 make install-experimental
 ```
 
-### Windows PowerShell
+### Windows PowerShell（源码开发安装）
 
 ```powershell
-git clone --recursive https://github.com/oritera/aide.git
+git clone https://github.com/oritera/aide.git
 cd aide
 
 Set-ExecutionPolicy -Scope Process Bypass

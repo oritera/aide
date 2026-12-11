@@ -14,6 +14,7 @@ IOA_PACKAGE ?= github.com/chainreactors/ioa/cmd/ioa
 IOA_VERSION ?= main
 IOA_REPO ?= chainreactors/ioa
 IOA_RELEASE ?= latest
+MTP_SPEC ?= meta-tooling-protocol[mcp] @ git+https://github.com/oritera/meta-tooling-protocol.git
 
 ifeq ($(IOA_PACKAGE),github.com/chainreactors/ioa)
 IOA_RESOLVED_PACKAGE := github.com/chainreactors/ioa/cmd/ioa
@@ -45,7 +46,7 @@ DOCKER_ENV_ARGS := $(shell if [ -f "$(DOCKER_ENV_FILE)" ]; then printf '%s' "--e
 help:
 	@printf '%s\n' "Aide install targets for Linux, macOS, and WSL"
 	@printf '%s\n' ""
-	@printf '%s\n' "  make install              Install aide and local MTP into $(VENV)"
+	@printf '%s\n' "  make install              Install aide and MTP from GitHub into $(VENV)"
 	@printf '%s\n' "  make install-ioa          Install aide, MTP, and IOA CLI into $(BIN_DIR)"
 	@printf '%s\n' "  make install-experimental Install optional intent-lang package"
 	@printf '%s\n' "  make install-all          Install aide, MTP, IOA, and optional intent-lang"
@@ -66,7 +67,7 @@ venv: check-tools
 	$(UV) venv "$(VENV)" --python "$(PYTHON_VERSION)" --seed
 
 install: venv
-	$(UV) pip install --python "$(PYTHON)" -e "./src/mtp"
+	$(UV) pip install --python "$(PYTHON)" "$(MTP_SPEC)"
 	$(UV) pip install --python "$(PYTHON)" -e "."
 	@printf '%s\n' ""
 	@printf '%s\n' "Install complete."

@@ -3,12 +3,19 @@ name = "aide"
 version = "0.1.0"
 description = "Intent language runtime and SDK with Pattern YAML graph support"
 authors = [{name = "Aide Team"}]
+license = {text = "AGPL-3.0-or-later"}
+classifiers = [
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.0.0",
     "pydantic-settings>=2.0.0",
     "pydantic-ai-slim[anthropic,mcp,openai]>=1.96.0",
-    "meta-tooling-protocol[mcp]>=0.1.2,<0.2.0",
+    "meta-tooling-protocol[mcp] @ git+https://github.com/oritera/meta-tooling-protocol.git",
     "pyyaml>=6.0",
     "rich>=13.0.0",
     "typer>=0.9.0",
@@ -51,7 +58,7 @@ channels = [
     "python-telegram-bot>=20.0",
 ]
 experimental = [
-    "intent-lang-dsl>=0.1.0,<0.2.0",
+    "intent-lang-dsl @ git+https://github.com/oritera/aide.git#subdirectory=src/intent_lang",
 ]
 
 [project.scripts]
@@ -111,13 +118,6 @@ package-dir = { "intent_config" = "src/intent_config", "intent_core" = "src/inte
 requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
-[tool.uv.sources]
-# Monorepo-only development overrides.
-# Published package metadata still depends on the separately versioned package
-# names above, so end users can install MTP and Aide independently.
-meta-tooling-protocol = { path = "./src/mtp", editable = true }
-intent-lang-dsl = { path = "./src/intent_lang", editable = true }
-
 [tool.aide.clean_package]
 output = "../aide_{version}.zip"
 archive_root = "aide"
@@ -153,7 +153,7 @@ addopts = [
 
 [tool.mypy]
 python_version = "3.11"
-mypy_path = ["src", "src/mtp", "src/intent_lang"]
+mypy_path = ["src", "src/intent_lang"]
 strict = true
 warn_return_any = true
 warn_unused_configs = true

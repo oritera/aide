@@ -39,17 +39,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Resolve MTP revision
-        id: mtp
-        run: echo "ref=$(git rev-parse HEAD:src/mtp)" >> "$GITHUB_OUTPUT"
-
-      - name: Restore MTP source snapshot
-        run: |
-          archive=".github/vendor/mtp-${{ steps.mtp.outputs.ref }}.tar.gz"
-          test -f "$archive"
-          mkdir -p src/mtp
-          tar -xzf "$archive" -C src/mtp
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -3,10 +3,12 @@ name = "intent-lang-dsl"
 version = "0.1.0"
 description = "Experimental Python DSL for AI-native intent execution (State + Intent algebra)"
 authors = [{name = "Aide Team"}]
+license = {text = "AGPL-3.0-or-later"}
 requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

@@ -1,6 +1,7 @@
 param(
     [string]$PythonVersion = "3.11",
     [string]$VenvPath = ".venv",
+    [string]$MtpSpec = "meta-tooling-protocol[mcp] @ git+https://github.com/oritera/meta-tooling-protocol.git",
     [switch]$WithExperimental,
     [switch]$WithIoa,
     [string]$IoaSpec = "github.com/chainreactors/ioa/cmd/ioa@main"
@@ -17,7 +18,7 @@ try {
     uv venv $VenvPath --python $PythonVersion --seed
     $python = Join-Path $VenvPath "Scripts\python.exe"
 
-    uv pip install --python $python -e ./src/mtp
+    uv pip install --python $python $MtpSpec
     uv pip install --python $python -e .
     if ($WithExperimental) { uv pip install --python $python -e ./src/intent_lang }
 

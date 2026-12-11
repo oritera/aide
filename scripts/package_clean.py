@@ -137,7 +137,6 @@ def stage_package(root: Path, stage: Path, config: PackageConfig) -> int:
             copy_file(root, stage, rel)
             copied.add(norm(rel))
 
-    copied.update(stage_mtp(root, stage))
     return len(copied)
 
 
@@ -181,10 +180,8 @@ def include_outer_file(rel: str) -> bool:
     name = PureName(path)
     parts = tuple(path.split("/"))
 
-    if path in {"README.md", "Makefile", ".env.example"}:
+    if path in {"LICENSE", "README.md", "Makefile", ".env.example"}:
         return True
-    if path == "src/mtp":
-        return False
     if path.startswith(".github/") or path.startswith("docs/"):
         return False
     if any(part in OUTER_FORBIDDEN_DIRS for part in parts):
@@ -217,53 +214,6 @@ OUTER_FORBIDDEN_DIRS = {
     "build",
     "node_modules",
     "venv",
-}
-
-
-def stage_mtp(root: Path, stage: Path) -> set[str]:
-    mtp_root = root / "src" / "mtp"
-    mtp_stage = stage / "src" / "mtp"
-    copied: set[str] = set()
-    if not mtp_root.exists():
-        return copied
-
-    for rel in ("pyproject.toml", "README.md", "LICENSE"):
-        if (mtp_root / rel).is_file():
-            copy_file(mtp_root, mtp_stage, rel)
-            copied.add(f"src/mtp/{norm(rel)}")
-
-    for path in mtp_root.rglob("*"):
-        if not path.is_file():
-            continue
-        rel = relpath(path, mtp_root)
-        if include_mtp_file(rel):
-            copy_file(mtp_root, mtp_stage, rel)
-            copied.add(f"src/mtp/{norm(rel)}")
-    return copied
-
-
-def include_mtp_file(rel: str) -> bool:
-    path = norm(rel)
-    name = PureName(path)
-    parts = tuple(path.split("/"))
-    if any(part in MTP_FORBIDDEN_DIRS for part in parts):
-        return False
-    if path.startswith(".git") or "/.git" in path:
-        return False
-    if has_forbidden_suffix(name):
-        return False
-    if name == "README.md":
-        return False
-    return path.startswith(("mtp/", "tests/", "examples/"))
-
-
-MTP_FORBIDDEN_DIRS = {
-    ".benchmarks",
-    ".claude-plugin",
-    "__pycache__",
-    "claude-code-plugin",
-    "docs",
-    "meta_tooling_protocol.egg-info",
 }
 
 

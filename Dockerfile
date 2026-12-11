@@ -11,6 +11,7 @@ ARG CLAUDE_CODE_NPM_PACKAGE=@anthropic-ai/claude-code
 ARG CODEX_NPM_PACKAGE=@openai/codex
 ARG IOA_REPO=chainreactors/ioa
 ARG IOA_RELEASE=latest
+ARG MTP_INSTALL_SPEC="meta-tooling-protocol[mcp] @ git+https://github.com/oritera/meta-tooling-protocol.git"
 ARG TARGETOS
 ARG TARGETARCH
 
@@ -65,20 +66,19 @@ RUN python -m venv /opt/aide
 ENV VIRTUAL_ENV=/opt/aide
 ENV PATH="/opt/aide/bin:${PATH}"
 
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE ./
 COPY aide ./aide
 COPY resources ./resources
 COPY src/intent_config ./src/intent_config
 COPY src/intent_core ./src/intent_core
 COPY src/intent_claw ./src/intent_claw
 COPY src/intent_lang ./src/intent_lang
-COPY src/mtp ./src/mtp
 
 COPY scripts/aide-docker-entrypoint.sh /usr/local/bin/aide-docker-entrypoint
 
 RUN chmod +x /usr/local/bin/aide-docker-entrypoint /usr/local/bin/ioa && \
     python -m pip install --no-cache-dir --upgrade pip uv && \
-    uv pip install --python /opt/aide/bin/python -e ./src/mtp && \
+    uv pip install --python /opt/aide/bin/python "${MTP_INSTALL_SPEC}" && \
     uv pip install --python /opt/aide/bin/python -e . && \
     uv pip install --python /opt/aide/bin/python -e ./src/intent_lang && \
     aide --help >/dev/null && \

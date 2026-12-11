@@ -1,3 +1,0 @@
-[submodule "src/mtp"]
-	path = src/mtp
-	url = https://github.com/oritera/meta-tooling-protocol
